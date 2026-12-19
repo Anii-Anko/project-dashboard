@@ -1,0 +1,79 @@
+{
+  "titel": "Meine Projekte",
+  "untertitel": "Alle Projekte von Nastja mit ihrem aktuellen Stand",
+  "github": "Anii-Anko",
+  "projekte": [
+    {
+      "name": "WWM Builds",
+      "repo": "wwm-builds",
+      "status": "aktiv",
+      "beschreibung": "Gilden-Builds für Where Winds Meet: Rotationen, Tastenbelegung, Rotations-Trainer.",
+      "stand": "Website läuft (Branch „website“), Datenbank auf Supabase. Zuletzt dazugekommen: Mini-Profile mit Stats und Abzeichen, Videogalerie, Build-Wünsche mit Herzchen, Feedback mit Kommentaren.",
+      "naechsteSchritte": [],
+      "tags": ["Website", "Supabase", "Gilde"],
+      "links": [
+        { "titel": "Website", "url": "https://anii-anko.github.io/wwm-builds/" }
+      ]
+    },
+    {
+      "name": "Storybound (Laravel)",
+      "repo": "storybound-forum",
+      "status": "aktiv",
+      "beschreibung": "Forensoftware für Post-by-Post-Rollenspiel (Laravel, Livewire), läuft auf normalem Shared Hosting.",
+      "stand": "Web-Installer für Shared Hosting, E-Mail-Einrichtung im Adminbereich, Charakterverzeichnis und Mitgliederliste, eigene CSS und austauschbare Templates. Lizenz: GPL-3.0.",
+      "naechsteSchritte": [],
+      "tags": ["Forum", "PHP", "Laravel"],
+      "links": []
+    },
+    {
+      "name": "RPG Tracker",
+      "repo": "app-rpg-archive",
+      "status": "pausiert",
+      "beschreibung": "Tracker für Foren-Rollenspiele: Foren, Schreibpartner, Charaktere, Szenen, Posts, Wörter und Zeichen.",
+      "stand": "Anmeldung (auch über Discord), Foren-, Charakter- und Szenenverwaltung funktionieren. Zuletzt wurden Dashboard und Post-Workflow überarbeitet.",
+      "naechsteSchritte": [],
+      "tags": ["Svelte", "Supabase", "Rollenspiel"],
+      "links": []
+    },
+    {
+      "name": "Storybound (SvelteKit)",
+      "repo": "app-storybound",
+      "status": "pausiert",
+      "beschreibung": "Erste Version von Storybound als SvelteKit-App mit Supabase.",
+      "stand": "Grundgerüst mit Admin-Bereich, Rechteverwaltung, Charakteren und Szenen, Datenbank-Sicherheitstests und CI. Die Arbeit geht inzwischen in der Laravel-Version weiter.",
+      "naechsteSchritte": [],
+      "tags": ["SvelteKit", "Supabase", "Forum"],
+      "links": []
+    },
+    {
+      "name": "Forum Remyth",
+      "repo": "forum-remyth",
+      "status": "pausiert",
+      "beschreibung": "Versionierung und Verwaltung des MyBB-Forums von Remyth (Netcup Hosting).",
+      "stand": "Forumdateien liegen im Repo, Download/Upload per SFTP, Backups, Zugangsdaten über Umgebungsvariablen abgesichert.",
+      "naechsteSchritte": [],
+      "tags": ["MyBB", "PHP", "Forum"],
+      "links": []
+    },
+    {
+      "name": "Idle Game",
+      "repo": "idle-game",
+      "status": "idee",
+      "beschreibung": "Ein geheimnisvolles Spiel. Mehr wird noch nicht verraten.",
+      "stand": "Repo angelegt, erste Tests.",
+      "naechsteSchritte": [],
+      "tags": ["Spiel"],
+      "links": []
+    },
+    {
+      "name": "Projektübersicht",
+      "repo": "project-dashboard",
+      "status": "aktiv",
+      "beschreibung": "Diese Seite: alle Projekte auf einen Blick.",
+      "stand": "Neu aufgesetzt mit GitHub Pages. Aktualisiert sich täglich automatisch.",
+      "naechsteSchritte": [],
+      "tags": ["GitHub Pages"],
+      "links": []
+    }
+  ]
+}

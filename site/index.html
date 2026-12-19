@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meine Projekte</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="kopf">
+    <div class="wrap">
+      <h1 id="titel">Meine Projekte</h1>
+      <p id="untertitel" class="untertitel"></p>
+      <div class="zahlen" id="zahlen"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="werkzeuge">
+      <input type="search" id="suche" placeholder="Projekt suchen …" aria-label="Projekt suchen">
+      <div class="filter" id="filter" role="group" aria-label="Nach Status filtern"></div>
+      <label class="sortierung">Sortieren:
+        <select id="sortierung">
+          <option value="aenderung">Zuletzt bearbeitet</option>
+          <option value="name">Name</option>
+          <option value="status">Status</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="liste" class="liste" aria-live="polite"></div>
+    <p id="leer" class="leer" hidden>Keine Projekte gefunden.</p>
+  </main>
+
+  <footer class="wrap fuss">
+    <span id="aktualisiert"></span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

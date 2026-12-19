@@ -1,0 +1,45 @@
+# Projektübersicht
+
+Eine Seite auf GitHub Pages, die alle meine Projekte mit ihrem aktuellen Stand zeigt.
+
+## So funktioniert es
+
+- **`projects.json`** ist die einzige Datei, die du pflegen musst. Pro Projekt:
+  - `name`, `repo` (Name des GitHub-Repos, optional)
+  - `status`: `aktiv`, `pausiert`, `idee`, `fertig` oder `archiviert`
+  - `beschreibung`: worum es geht
+  - `stand`: der aktuelle Stand in ein, zwei Sätzen
+  - `naechsteSchritte`: Liste mit den nächsten Schritten (optional)
+  - `tags`, `links` (`{ "titel": "...", "url": "https://..." }`)
+  - `verstecken: true` blendet ein Projekt aus
+- Die GitHub Action (`.github/workflows/pages.yml`) holt bei jedem Push auf `main`
+  und einmal täglich die aktuellen Daten von GitHub (letzte Änderung, Sprache,
+  offene Issues, letzter Commit) und veröffentlicht die Seite.
+- Neue **öffentliche** Repos tauchen automatisch auf (Status „Neu“). Mit
+  `"ausblenden": ["repo-name"]` auf oberster Ebene in `projects.json` lassen sie sich ausschließen.
+
+## Private Repos
+
+Die Seite ist öffentlich. Für private Repos zeigt sie nur, was in `projects.json`
+steht, plus Datum und Sprache, aber **nie** Commit-Nachrichten oder einen Link zum Code.
+
+Damit die Action Datum und Sprache privater Repos lesen kann, braucht sie ein Token:
+
+1. Auf GitHub unter *Settings → Developer settings → Fine-grained tokens* ein Token
+   erstellen: Zugriff auf alle eigenen Repos, Berechtigung *Contents: Read-only*
+   (Metadata ist automatisch dabei).
+2. Im Repo `project-dashboard` unter *Settings → Secrets and variables → Actions*
+   ein Secret `PROJECTS_TOKEN` mit diesem Token anlegen.
+
+Ohne Token funktioniert alles, nur bei privaten Projekten fehlen dann die GitHub-Daten.
+
+## Einmalig einrichten
+
+Im Repo unter *Settings → Pages* bei *Source* „**GitHub Actions**“ auswählen.
+
+## Lokal ansehen
+
+```sh
+GH_TOKEN=... node scripts/build-data.mjs
+cd site && python3 -m http.server
+```
