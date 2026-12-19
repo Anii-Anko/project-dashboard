@@ -18,6 +18,30 @@ Eine Seite auf GitHub Pages, die alle meine Projekte mit ihrem aktuellen Stand z
 - Neue **öffentliche** Repos tauchen automatisch auf (Status „Neu“). Mit
   `"ausblenden": ["repo-name"]` auf oberster Ebene in `projects.json` lassen sie sich ausschließen.
 
+## Stand direkt aus den Repos
+
+Jedes Repo kann eine Datei **`PROJEKT.md`** im Hauptordner haben. Die Übersicht liest sie
+täglich ein, und ihre Angaben ersetzen die aus `projects.json`:
+
+```markdown
+Status: aktiv
+Beschreibung: Worum es in dem Projekt geht
+Stand: Was gerade läuft, in ein, zwei Sätzen
+Tags: Forum, PHP
+
+## Als Nächstes
+- Erster Schritt
+- Zweiter Schritt
+```
+
+Status kann `aktiv`, `pausiert`, `idee`, `fertig` oder `archiviert` sein. Jede Zeile ist optional.
+Ohne `PROJEKT.md` wird die GitHub-Beschreibung des Repos genommen.
+
+Bei öffentlichen Repos zeigt die Karte außerdem die letzten Commits.
+
+Mit `"geheim": true` in `projects.json` liest die Übersicht für ein Projekt gar nichts aus
+dem Repo und zeigt nur den Text aus `projects.json`.
+
 ## Private Repos
 
 Die Seite ist öffentlich. Für private Repos zeigt sie nur, was in `projects.json`

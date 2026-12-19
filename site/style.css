@@ -93,3 +93,7 @@ a { color: var(--akzent); }
 .links { display: flex; flex-wrap: wrap; gap: 12px; font-size: .9rem; }
 .leer, .fuss { color: var(--leise); }
 .fuss { padding: 32px 20px 48px; font-size: .85rem; }
+.aenderungen { font-size: .85rem; color: var(--leise); }
+.aenderungen summary { cursor: pointer; font-style: italic; overflow-wrap: anywhere; }
+.aenderungen ul { margin: 6px 0 0; padding-left: 1.2em; }
+.aenderungen .datum { font-variant-numeric: tabular-nums; opacity: .8; }
