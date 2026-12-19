@@ -27,8 +27,17 @@ async function gh(path) {
 async function repoInfo(name) {
   const repo = await gh(`repos/${owner}/${name}`);
   if (!repo) return null;
-  const commits = await gh(`repos/${owner}/${name}/commits?per_page=1`);
-  const c = Array.isArray(commits) && commits[0];
+  const commits = await gh(`repos/${owner}/${name}/commits?per_page=15`);
+  const liste = Array.isArray(commits) ? commits : [];
+  const c = liste[0];
+  // Commit-Nachrichten privater Repos werden nicht veröffentlicht.
+  const aenderungen = repo.private
+    ? []
+    : liste
+        .filter((x) => x.parents?.length < 2)
+        .map((x) => ({ datum: x.commit.committer.date, text: x.commit.message.split("\n")[0] }))
+        .filter((x) => !/^(merge|wip|test|blup|\d+)$/i.test(x.text.trim()))
+        .slice(0, 5);
   return {
     privat: repo.private,
     url: repo.private ? null : repo.html_url,
@@ -37,10 +46,71 @@ async function repoInfo(name) {
     offeneIssues: repo.open_issues_count,
     archiviert: repo.archived,
     homepage: repo.homepage || null,
+    beschreibung: repo.description || null,
     erstellt: repo.created_at,
     letzteAenderung: c ? c.commit.committer.date : repo.pushed_at,
-    // Commit-Nachrichten privater Repos werden nicht veröffentlicht.
-    letzterCommit: c && !repo.private ? c.commit.message.split("\n")[0] : null,
+    letzterCommit: aenderungen[0]?.text || null,
+    aenderungen,
+  };
+}
+
+// Liest PROJEKT.md aus dem Repo, falls vorhanden. Format:
+//
+//   Status: aktiv
+//   Beschreibung: Worum es geht
+//   Stand: Was gerade läuft
+//
+//   ## Als Nächstes
+//   - Schritt 1
+//   - Schritt 2
+async function projektDatei(name) {
+  const datei = await gh(`repos/${owner}/${name}/contents/PROJEKT.md`);
+  if (!datei?.content) return {};
+  const text = Buffer.from(datei.content, "base64").toString("utf8");
+  const ergebnis = {};
+  const felder = { status: "status", beschreibung: "beschreibung", stand: "stand", tags: "tags" };
+  let inSchritte = false;
+  const schritte = [];
+  for (const zeile of text.split(/\r?\n/)) {
+    const ueberschrift = zeile.match(/^#+\s*(.+)/);
+    if (ueberschrift) {
+      inSchritte = /n[äa]chst|todo|geplant/i.test(ueberschrift[1]);
+      continue;
+    }
+    const punkt = zeile.match(/^\s*[-*]\s+(?:\[[ x]\]\s*)?(.+)/i);
+    if (inSchritte && punkt) {
+      schritte.push(punkt[1].trim());
+      continue;
+    }
+    const feld = zeile.match(/^\s*([A-Za-zÄÖÜäöü]+)\s*:\s*(.+)$/);
+    if (feld && felder[feld[1].toLowerCase()]) {
+      const key = felder[feld[1].toLowerCase()];
+      ergebnis[key] = key === "tags" ? feld[2].split(",").map((t) => t.trim()).filter(Boolean) : feld[2].trim();
+      if (key === "status") ergebnis.status = ergebnis.status.toLowerCase();
+    }
+  }
+  if (schritte.length) ergebnis.naechsteSchritte = schritte;
+  return ergebnis;
+}
+
+async function anreichern(p) {
+  if (!p.repo) return { ...p, github: null };
+  const github = await repoInfo(p.repo);
+  // "geheim": nur die Angaben aus projects.json, nichts aus dem Repo.
+  if (p.geheim) {
+    if (github) {
+      github.letzterCommit = null;
+      github.aenderungen = [];
+      github.beschreibung = null;
+    }
+    return { ...p, github };
+  }
+  const aus = github ? await projektDatei(p.repo) : {};
+  return {
+    ...p,
+    ...aus,
+    beschreibung: aus.beschreibung || p.beschreibung || github?.beschreibung || "",
+    github,
   };
 }
 
@@ -48,25 +118,24 @@ const bekannt = new Set(config.projekte.map((p) => p.repo).filter(Boolean));
 const projekte = [];
 for (const p of config.projekte) {
   if (p.verstecken) continue;
-  const github = p.repo ? await repoInfo(p.repo) : null;
-  projekte.push({ ...p, github });
+  projekte.push(await anreichern(p));
 }
 
 // Neue öffentliche Repos, die noch nicht in projects.json stehen, automatisch aufnehmen.
 const alle = (await gh(`users/${owner}/repos?per_page=100&type=owner`)) || [];
+
 for (const r of alle) {
   if (bekannt.has(r.name) || r.fork || r.private) continue;
   if ((config.ausblenden || []).includes(r.name)) continue;
-  projekte.push({
-    name: r.name,
-    repo: r.name,
-    status: r.archived ? "archiviert" : "neu",
-    beschreibung: r.description || "",
-    stand: "",
-    tags: [],
-    links: [],
-    github: await repoInfo(r.name),
-  });
+  projekte.push(
+    await anreichern({
+      name: r.name,
+      repo: r.name,
+      status: r.archived ? "archiviert" : "neu",
+      tags: [],
+      links: [],
+    })
+  );
 }
 
 await mkdir(new URL("site/", root), { recursive: true });

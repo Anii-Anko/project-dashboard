@@ -76,7 +76,8 @@
         "Forum",
         "Design"
       ],
-      "links": []
+      "links": [],
+      "geheim": true
     },
     {
       "name": "Idle Game",

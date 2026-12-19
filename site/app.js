@@ -32,6 +32,8 @@ function sichereUrl(url) {
 
 const datumFormat = new Intl.DateTimeFormat("de-DE", { day: "numeric", month: "long", year: "numeric" });
 
+const datumKurz = new Intl.DateTimeFormat("de-DE", { day: "numeric", month: "numeric" });
+
 function relativ(iso) {
   if (!iso) return "";
   const tage = Math.floor((Date.now() - new Date(iso)) / 86400000);
@@ -76,9 +78,13 @@ function karte(p) {
     p.beschreibung && el("p", { class: "beschreibung" }, p.beschreibung),
     p.stand && el("p", { class: "stand" }, el("strong", {}, "Aktueller Stand"), p.stand),
     p.naechsteSchritte?.length > 0 &&
-      el("div", {}, el("strong", { class: "stand" }, "Als Nächstes"),
+      el("div", { class: "stand" }, el("strong", {}, "Als Nächstes"),
         el("ul", { class: "schritte" }, p.naechsteSchritte.map((x) => el("li", {}, x)))),
-    gh.letzterCommit && el("p", { class: "commit" }, `Letzte Änderung: „${gh.letzterCommit}“`),
+    gh.aenderungen?.length > 0 &&
+      el("details", { class: "aenderungen" },
+        el("summary", {}, `Letzte Änderung: ${gh.aenderungen[0].text}`),
+        el("ul", {}, gh.aenderungen.map((a) =>
+          el("li", {}, el("span", { class: "datum" }, datumKurz.format(new Date(a.datum))), " ", a.text)))),
     p.tags?.length > 0 && el("div", { class: "tags" }, p.tags.map((t) => el("span", { class: "tag" }, t))),
     el(
       "div",
