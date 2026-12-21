@@ -40,6 +40,19 @@
       "links": []
     },
     {
+      "name": "Schreib-App",
+      "repo": "schreib-app",
+      "status": "aktiv",
+      "beschreibung": "Offline-fähige Schreib-App (PWA).",
+      "stand": "Prototyp, heute neu angefangen.",
+      "naechsteSchritte": [],
+      "tags": [
+        "PWA",
+        "Schreiben"
+      ],
+      "links": []
+    },
+    {
       "name": "RPG Tracker (App)",
       "repo": "app-rpg-archive",
       "status": "pausiert",
