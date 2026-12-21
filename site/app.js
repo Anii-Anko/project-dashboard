@@ -14,6 +14,8 @@ const ART = {
   auftrag: { text: "Auftrag", farbe: "var(--auftrag)" },
 };
 
+const istPrivat = (p) => (p.tags || []).some((t) => t.toLowerCase() === "privat");
+
 function artVon(p) {
   const art = p.art || p.status;
   return ART[art] ? art : null;
@@ -153,6 +155,7 @@ function karte(p) {
     { class: "karte", style: `--farbe: ${s.farbe}` },
     el("div", { class: "karte-kopf" }, el("h2", {}, p.name),
       el("span", { class: "abzeichen" },
+        istPrivat(p) && el("span", { class: "status privat" }, "Privat"),
         artVon(p) && el("span", { class: "status art", style: `--farbe: ${ART[artVon(p)].farbe}` }, ART[artVon(p)].text),
         el("span", { class: "status" }, s.text))),
     p.beschreibung && el("p", { class: "beschreibung" }, p.beschreibung),
@@ -160,7 +163,8 @@ function karte(p) {
     p.naechsteSchritte?.length > 0 &&
       el("div", { class: "stand" }, el("strong", {}, "Als Nächstes"),
         el("ul", { class: "schritte" }, p.naechsteSchritte.map((x) => el("li", {}, x)))),
-    p.tags?.length > 0 && el("div", { class: "tags" }, p.tags.map((t) => el("span", { class: "tag" }, t))),
+    p.tags?.some((t) => t.toLowerCase() !== "privat") && el("div", { class: "tags" },
+      p.tags.filter((t) => t.toLowerCase() !== "privat").map((t) => el("span", { class: "tag" }, t))),
     // Jede Karte hat dieselbe Fußzeile, damit alle gleich aufgebaut sind.
     el("div", { class: "fuss-zeile" }, el("div", { class: "links" }, links), pushKnopf(p))
   );

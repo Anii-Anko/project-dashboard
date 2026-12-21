@@ -12,6 +12,7 @@
   --aktiv: #b5791a;
   --live: #2f7d4a;
   --auftrag: #1f6f78;
+  --privat: #a8324f;
   --pausiert: #8a7766;
   --idee: #2e5f9e;
   --fertig: #7a4fb0;
@@ -38,6 +39,7 @@
     --aktiv: #f2c14e;
     --live: #6fd39a;
     --auftrag: #5fd0d8;
+    --privat: #ff8fb1;
     --pausiert: #a59a8c;
     --idee: #82b6ff;
     --fertig: #c6a4ff;
@@ -159,6 +161,7 @@ a:hover { color: var(--gold); }
 }
 .karte-kopf { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .abzeichen { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: none; margin: 8px 8px 0 0; }
+.status.privat { --farbe: var(--privat); }
 .status.art { background: transparent; border-style: dashed; }
 .status {
   flex: none; font-family: "Cinzel", serif; font-size: .78rem; font-weight: 700; letter-spacing: .05em;
