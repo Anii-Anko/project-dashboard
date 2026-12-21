@@ -216,3 +216,18 @@ button.zahl[aria-pressed="true"]::before { border-color: color-mix(in srgb, #2a1
 .aenderungen .datum { font-variant-numeric: tabular-nums; opacity: .8; }
 
 @media (prefers-reduced-motion: reduce) { .karte { transition: none; } .karte:hover { transform: none; } }
+
+/* Eigene GitHub Pages, nur nach Anmeldung */
+.eigene-seiten {
+  margin: 0 0 24px; padding: 18px 24px 22px; text-align: center;
+  background: var(--karte); border: 1px solid var(--gold); border-radius: 6px; box-shadow: var(--schatten);
+}
+.eigene-seiten h2 { margin: 0; font-family: "Cinzel", serif; font-size: 1.25rem; line-height: 1.3; }
+.eigene-seiten p { margin: 2px 0 14px; color: var(--leise); font-style: italic; }
+.eigene-seiten .links { justify-content: center; }
+.anmelden {
+  font: inherit; color: var(--leise); background: none; border: 0; padding: 4px 8px; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.anmelden:hover { color: var(--gold); }
+.anmelden:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }

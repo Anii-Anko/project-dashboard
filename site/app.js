@@ -261,7 +261,8 @@ async function start() {
   }
 }
 
-start().catch(() => {
+const gestartet = start();
+gestartet.catch(() => {
   document.getElementById("liste").replaceChildren(
     el("p", { class: "leer" }, "Die Projektdaten konnten nicht geladen werden.")
   );

@@ -64,6 +64,18 @@ Damit die Action Datum und Sprache privater Repos lesen kann, braucht sie ein To
 
 Ohne Token funktioniert alles, nur bei privaten Projekten fehlen dann die GitHub-Daten.
 
+## Meine GitHub Pages (nur nach Anmeldung)
+
+Unten auf der Seite gibt es „Anmelden“ (Discord, dasselbe Konto wie bei WWM Builds). Nur wer in
+Supabase in der Tabelle `admins` steht, sieht danach oben die Links zu allen GitHub Pages.
+Das prüft die Datenbankfunktion `ist_admin()`. Weitere Admins würden die Links auch sehen.
+
+- Die Links stehen weder im Code noch in `data.json`. Nach der Anmeldung fragt der Browser bei GitHub
+  die öffentlichen Repos mit aktivierten Pages ab, neue Seiten erscheinen also von selbst.
+- Die verlinkten Seiten selbst bleiben öffentlich, wenn jemand ihre Adresse kennt.
+- Bei einem Umzug auf eine andere Domain muss deren Adresse in Supabase unter
+  *Authentication → URL Configuration → Redirect URLs* eingetragen werden.
+
 ## Einmalig einrichten
 
 Im Repo unter *Settings → Pages* bei *Source* „**GitHub Actions**“ auswählen.
