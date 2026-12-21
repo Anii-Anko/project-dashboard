@@ -112,6 +112,18 @@
       "geheim": true
     },
     {
+      "name": "Discord Bot",
+      "status": "aktiv",
+      "beschreibung": "Ein privater Discord-Bot.",
+      "naechsteSchritte": [],
+      "tags": [
+        "Discord",
+        "Privat"
+      ],
+      "links": [],
+      "geheim": true
+    },
+    {
       "name": "Idle Game",
       "repo": "idle-game",
       "status": "idee",
