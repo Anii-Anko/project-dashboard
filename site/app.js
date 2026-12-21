@@ -10,8 +10,8 @@ const STATUS = {
 
 // Art eines Projekts, zusätzlich zum Status: Idee oder Auftrag (Kundenprojekt).
 const ART = {
-  idee: { text: "Idee", farbe: "var(--idee)" },
-  auftrag: { text: "Auftrag", farbe: "var(--auftrag)" },
+  idee: { text: "Idee" },
+  auftrag: { text: "Auftrag" },
 };
 
 const istPrivat = (p) => (p.tags || []).some((t) => t.toLowerCase() === "privat");
@@ -64,8 +64,7 @@ function pushKnopf(p) {
     title: info.gepusht
       ? "Heute schon gepusht. Morgen kannst du wieder pushen. Klick nimmt den heutigen Push zurück."
       : "Pushen: Ich hätte das gern eher fertig. Geht einmal pro Tag.",
-  }, el("span", { "aria-hidden": "true" }, "🔥"), info.gepusht ? " Heute gepusht" : " Pushen",
-    el("span", { class: "push-zahl" }, String(info.anzahl)));
+  }, info.gepusht ? "Heute gepusht " : "Pushen ", el("b", {}, String(info.anzahl)));
   b.addEventListener("click", async () => {
     b.disabled = true;
     try {
@@ -137,8 +136,17 @@ function letzteAenderung(p) {
   return p.github?.letzteAenderung || p.aktualisiert || null;
 }
 
+// Ab so vielen Zeichen wird eine Karte doppelt breit, damit ihr Text nicht alle anderen streckt.
+const BREIT_AB_ZEICHEN = 160;
+
 function karte(p) {
   const s = STATUS[statusVon(p)];
+  const art = artVon(p);
+  const tags = (p.tags || []).filter((t) => t.toLowerCase() !== "privat");
+  // „In Planung.“ steht schon oben auf der Karte und wird nur gezeigt, wenn es sonst keinen Text gibt.
+  const doppelt = p.beschreibung && p.stand?.replace(/\.$/, "") === s.text;
+  const stand = doppelt ? "" : p.stand || "";
+  const breit = (p.beschreibung || "").length + stand.length > BREIT_AB_ZEICHEN;
   const gh = p.github || {};
   const geaendert = letzteAenderung(p);
 
@@ -154,21 +162,20 @@ function karte(p) {
 
   return el(
     "article",
-    { class: "karte", style: `--farbe: ${s.farbe}` },
-    el("div", { class: "karte-kopf" }, el("h2", {}, p.name),
-      el("span", { class: "abzeichen" },
-        istPrivat(p) && el("span", { class: "status privat" }, "Privat"),
-        artVon(p) && el("span", { class: "status art", style: `--farbe: ${ART[artVon(p)].farbe}` }, ART[artVon(p)].text),
-        el("span", { class: "status" }, s.text))),
+    { class: breit ? "karte breit" : "karte", style: `--farbe: ${s.farbe}` },
+    el("p", { class: "status" }, el("span", { class: "status-text" }, s.text),
+      art && el("span", { class: "art" }, ART[art].text),
+      istPrivat(p) && el("span", { class: "privat" }, "Privat")),
+    el("h2", {}, p.name),
     p.beschreibung && el("p", { class: "beschreibung" }, p.beschreibung),
-    p.stand && el("p", { class: "stand" }, el("strong", {}, "Aktueller Stand"), p.stand),
+    stand && el("p", { class: "stand" }, stand),
     p.naechsteSchritte?.length > 0 &&
       el("div", { class: "stand" }, el("strong", {}, "Als Nächstes"),
         el("ul", { class: "schritte" }, p.naechsteSchritte.map((x) => el("li", {}, x)))),
-    p.tags?.some((t) => t.toLowerCase() !== "privat") && el("div", { class: "tags" },
-      p.tags.filter((t) => t.toLowerCase() !== "privat").map((t) => el("span", { class: "tag" }, t))),
-    // Jede Karte hat dieselbe Fußzeile, damit alle gleich aufgebaut sind.
-    el("div", { class: "fuss-zeile" }, el("div", { class: "links" }, links), pushKnopf(p))
+    el("div", { class: "fuss-zeile" },
+      el("div", { class: "tags" }, tags.map((t) => el("span", {}, t))),
+      links.length > 0 && el("div", { class: "links" }, links),
+      pushKnopf(p))
   );
 }
 
@@ -182,7 +189,7 @@ function zeichneZahlen(projekte) {
     const b = el("button", {
       type: "button", class: "zahl", "aria-pressed": String(aktiv),
       title: st === "alle" ? "Alle Projekte zeigen" : aktiv ? "Filter aufheben" : `Nur „${text}“ zeigen`,
-    }, el("b", {}, String(zahl)), el("span", {}, text));
+    }, `${text} `, el("b", {}, String(zahl)));
     b.addEventListener("click", () => {
       zustand.filter = aktiv && st !== "alle" ? "alle" : st;
       zeichneZahlen(projekte);
@@ -191,13 +198,13 @@ function zeichneZahlen(projekte) {
     return b;
   };
   box.replaceChildren(...[
-    kaestchen("alle", projekte.length, "Projekte"),
-    zaehle("live") > 0 && kaestchen("live", zaehle("live"), "live"),
-    kaestchen("aktiv", zaehle("aktiv"), "in Arbeit"),
-    zaehle("planung") > 0 && kaestchen("planung", zaehle("planung"), "in Planung"),
-    kaestchen("pausiert", zaehle("pausiert"), "pausiert"),
-    zaehle("fertig") > 0 && kaestchen("fertig", zaehle("fertig"), "erledigt"),
-    zaehle("archiviert") > 0 && kaestchen("archiviert", zaehle("archiviert"), "archiviert"),
+    kaestchen("alle", projekte.length, "Alle"),
+    zaehle("live") > 0 && kaestchen("live", zaehle("live"), "Live"),
+    kaestchen("aktiv", zaehle("aktiv"), "In Arbeit"),
+    zaehle("planung") > 0 && kaestchen("planung", zaehle("planung"), "In Planung"),
+    kaestchen("pausiert", zaehle("pausiert"), "Pausiert"),
+    zaehle("fertig") > 0 && kaestchen("fertig", zaehle("fertig"), "Erledigt"),
+    zaehle("archiviert") > 0 && kaestchen("archiviert", zaehle("archiviert"), "Archiviert"),
   ].filter(Boolean));
   document.getElementById("zuletzt").textContent = letzte ? `Zuletzt gearbeitet: ${relativ(letzte)} ·` : "";
 }
@@ -220,9 +227,8 @@ function modusKnopf() {
   const knopf = document.getElementById("modus");
   const zeige = () => {
     const dunkel = document.documentElement.dataset.theme === "dark";
-    knopf.textContent = dunkel ? "☀" : "🌙";
+    knopf.textContent = dunkel ? "Tag" : "Nacht";
     knopf.title = dunkel ? "Hellen Modus einschalten" : "Dunklen Modus einschalten";
-    knopf.setAttribute("aria-label", knopf.title);
   };
   knopf.addEventListener("click", () => {
     const neu = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
@@ -247,17 +253,16 @@ async function start() {
       `Stand der Daten: ${datumFormat.format(new Date(d.aktualisiert))}`;
   }
   zeichneZahlen(d.projekte);
-  zeichneListe();
   ladePushes().then(zeichneListe).catch(() => {});
 
-  const knoepfe = document.querySelectorAll("#sortierung button");
-  for (const k of knoepfe) {
-    k.addEventListener("click", () => {
-      zustand.sortierung = k.dataset.wert;
-      for (const x of knoepfe) x.setAttribute("aria-pressed", String(x === k));
-      zeichneListe();
-    });
-  }
+  const auswahl = document.getElementById("sortierung");
+  // Manche Browser merken sich die Auswahl beim Neuladen.
+  zustand.sortierung = auswahl.value;
+  auswahl.addEventListener("change", () => {
+    zustand.sortierung = auswahl.value;
+    zeichneListe();
+  });
+  zeichneListe();
 }
 
 const gestartet = start();
