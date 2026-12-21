@@ -160,14 +160,9 @@ function karte(p) {
     p.naechsteSchritte?.length > 0 &&
       el("div", { class: "stand" }, el("strong", {}, "Als Nächstes"),
         el("ul", { class: "schritte" }, p.naechsteSchritte.map((x) => el("li", {}, x)))),
-    gh.aenderungen?.length > 0 &&
-      el("details", { class: "aenderungen" },
-        el("summary", {}, `Letzte Änderung: ${gh.aenderungen[0].text}`),
-        el("ul", {}, gh.aenderungen.map((a) =>
-          el("li", {}, el("span", { class: "datum" }, datumKurz.format(new Date(a.datum))), " ", a.text)))),
     p.tags?.length > 0 && el("div", { class: "tags" }, p.tags.map((t) => el("span", { class: "tag" }, t))),
-    (links.length > 0 || pushKnopf(p)) && el("div", { class: "fuss-zeile" },
-      el("div", { class: "links" }, links), pushKnopf(p))
+    // Jede Karte hat dieselbe Fußzeile, damit alle gleich aufgebaut sind.
+    el("div", { class: "fuss-zeile" }, el("div", { class: "links" }, links), pushKnopf(p))
   );
 }
 
