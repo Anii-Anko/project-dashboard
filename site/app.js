@@ -1,6 +1,6 @@
 const STATUS = {
   live: { text: "Live", farbe: "var(--live)", rang: 0 },
-  aktiv: { text: "Aktiv", farbe: "var(--aktiv)", rang: 0.5 },
+  aktiv: { text: "In Arbeit", farbe: "var(--aktiv)", rang: 0.5 },
   neu: { text: "Neu", farbe: "var(--neu)", rang: 1 },
   idee: { text: "Idee", farbe: "var(--idee)", rang: 2 },
   auftrag: { text: "Auftrag", farbe: "var(--auftrag)", rang: 2.5 },
@@ -171,7 +171,7 @@ function zeichneZahlen(projekte) {
   const box = document.getElementById("zahlen");
   box.replaceChildren(...[
     el("div", { class: "zahl" }, el("b", {}, String(projekte.length)), el("span", {}, "Projekte")),
-    el("div", { class: "zahl" }, el("b", {}, String(zaehle("aktiv"))), el("span", {}, "aktiv")),
+    el("div", { class: "zahl" }, el("b", {}, String(zaehle("aktiv"))), el("span", {}, "in Arbeit")),
     el("div", { class: "zahl" }, el("b", {}, String(zaehle("pausiert"))), el("span", {}, "pausiert")),
     zaehle("live") > 0 && el("div", { class: "zahl" }, el("b", {}, String(zaehle("live"))), el("span", {}, "live")),
     zaehle("fertig") > 0 && el("div", { class: "zahl" }, el("b", {}, String(zaehle("fertig"))), el("span", {}, "erledigt")),
