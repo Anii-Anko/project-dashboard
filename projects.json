@@ -26,7 +26,7 @@
       "name": "Storybound",
       "repo": "storybound-forum",
       "status": "aktiv",
-      "beschreibung": "Forensoftware für Post-by-Post-Rollenspiel (Laravel, Livewire), läuft auf normalem Shared Hosting.",
+      "beschreibung": "Forensoftware für Post-by-Post-Rollenspiel.",
       "stand": "Web-Installer für Shared Hosting, E-Mail-Einrichtung im Adminbereich, Charakterverzeichnis und Mitgliederliste, eigene CSS und austauschbare Templates. Lizenz: GPL-3.0.",
       "naechsteSchritte": [],
       "tags": [
@@ -66,7 +66,7 @@
     {
       "name": "RPG Tracker (Google Sheets)",
       "status": "live",
-      "beschreibung": "Vorversion des RPG Trackers als Google-Tabelle: Foren-Rollenspiele, Charaktere, Szenen und Posts im Blick behalten.",
+      "beschreibung": "Foren-Rollenspiele, Charaktere, Szenen und Posts im Blick behalten.",
       "stand": "Läuft als Tabelle in Google Sheets.",
       "naechsteSchritte": [],
       "tags": [
