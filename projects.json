@@ -157,7 +157,8 @@
         "GitHub Pages"
       ],
       "links": [],
-      "aenderungenZeigen": false
+      "aenderungenZeigen": false,
+      "verstecken": true
     }
   ]
 }
