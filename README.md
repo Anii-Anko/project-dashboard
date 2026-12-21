@@ -6,13 +6,14 @@ Eine Seite auf GitHub Pages, die alle meine Projekte mit ihrem aktuellen Stand z
 
 - **`projects.json`** ist die einzige Datei, die du pflegen musst. Pro Projekt:
   - `name`, `repo` (Name des GitHub-Repos, optional)
-  - `status`: `live` (fertig und nutzbar, wird weiter gepflegt), `aktiv`, `pausiert`, `idee`, `auftrag` (Projekt für einen Kunden), `fertig` (oder `erledigt`, wird als „✓ Erledigt“ markiert) oder `archiviert`
+  - `status`: `live` (fertig und nutzbar, wird weiter gepflegt), `aktiv`, `planung` (noch nicht angefangen), `pausiert`, `fertig` (oder `erledigt`, wird als „✓ Erledigt“ markiert) oder `archiviert`
   - `beschreibung`: worum es geht
   - `stand`: der aktuelle Stand in ein, zwei Sätzen
   - `naechsteSchritte`: Liste mit den nächsten Schritten (optional)
   - `tags`, `links` (`{ "titel": "...", "url": "https://..." }`)
   - Bei `aktiv` und `pausiert` entscheidet automatisch der letzte Commit: länger als 30 Tage
     nichts passiert heißt „pausiert“, sonst „aktiv“. Mit `statusFest: true` gilt immer der eingetragene Status.
+  - `art` (optional): `idee` oder `auftrag` (Kundenprojekt), erscheint als zusätzliches Abzeichen
   - `verstecken: true` blendet ein Projekt aus
   - `aenderungenZeigen: false` blendet die Liste der letzten Commits aus
 - Die GitHub Action (`.github/workflows/pages.yml`) holt bei jedem Push auf `main`
@@ -39,7 +40,7 @@ Tags: Forum, PHP
 - Zweiter Schritt
 ```
 
-Status kann `aktiv`, `pausiert`, `idee`, `fertig` oder `archiviert` sein. Jede Zeile ist optional.
+Status kann `live`, `aktiv`, `planung`, `pausiert`, `fertig` oder `archiviert` sein. Jede Zeile ist optional.
 Ohne `PROJEKT.md` wird die GitHub-Beschreibung des Repos genommen.
 
 Bei öffentlichen Repos zeigt die Karte außerdem die letzten Commits.

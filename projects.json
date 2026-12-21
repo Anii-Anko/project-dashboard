@@ -125,28 +125,29 @@
     },
     {
       "name": "Hochzeitsplaner für Moderatoren",
-      "status": "auftrag",
+      "status": "planung",
       "beschreibung": "Planungs- und Kontaktwerkzeug für Hochzeitsmoderatoren.",
       "stand": "In Planung.",
       "naechsteSchritte": [],
       "tags": [
-        "Auftrag",
         "App",
         "Hochzeit"
       ],
-      "links": []
+      "links": [],
+      "art": "auftrag"
     },
     {
       "name": "Idle Game",
       "repo": "idle-game",
-      "status": "idee",
+      "status": "planung",
       "beschreibung": "Ein geheimnisvolles Spiel. Mehr wird noch nicht verraten.",
       "stand": "Repo angelegt, erste Tests.",
       "naechsteSchritte": [],
       "tags": [
         "Spiel"
       ],
-      "links": []
+      "links": [],
+      "art": "idee"
     },
     {
       "name": "Projektübersicht",
