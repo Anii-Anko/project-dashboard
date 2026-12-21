@@ -111,18 +111,19 @@ button.zahl[aria-pressed="true"] b, button.zahl[aria-pressed="true"] span { colo
 button.zahl[aria-pressed="true"]::before { border-color: color-mix(in srgb, #2a1c08 30%, transparent); }
 
 /* Werkzeuge */
-.werkzeuge { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 8px 0 24px; }
-#suche, .sortierung select {
-  font: inherit; color: var(--text); background: var(--karte);
-  border: 1px solid var(--rand); box-shadow: var(--schatten);
+.werkzeuge { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: center; margin: 8px 0 24px; }
+.sortierung-titel { color: var(--leise); font-size: 1rem; font-style: italic; }
+.sortierung {
+  display: inline-flex; flex-wrap: wrap; justify-content: center; padding: 4px; gap: 4px; border-radius: 6px;
+  background: var(--karte); border: 1px solid var(--rand); box-shadow: var(--schatten);
 }
-#suche { flex: 1 1 220px; padding: 8px 14px; border-radius: 6px; }
-#suche::placeholder { color: var(--leise); font-style: italic; }
-#suche:focus, .sortierung select:focus {
-  outline: 2px solid var(--gold); outline-offset: 1px;
+.sortierung button {
+  font-family: "Cinzel", serif; font-size: .85rem; font-weight: 700; letter-spacing: .03em; cursor: pointer;
+  padding: 6px 14px; border-radius: 4px; border: 1px solid transparent; background: transparent; color: var(--leise);
 }
-.sortierung { color: var(--leise); font-size: 1rem; font-style: italic; }
-.sortierung select { padding: 6px 8px; border-radius: 4px; font-style: normal; }
+.sortierung button:hover { color: var(--text); border-color: color-mix(in srgb, var(--gold) 45%, transparent); }
+.sortierung button:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.sortierung button[aria-pressed="true"] { background: linear-gradient(180deg, var(--gold-hell), var(--gold)); color: #2a1c08; border-color: var(--gold); }
 
 /* Karten wie Seiten aus einem alten Buch */
 .liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; grid-auto-rows: 1fr; }
