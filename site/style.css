@@ -1,6 +1,7 @@
 /* Blaue Stunde: Abendrot mit Pagode, bei Tag in hellen Pastelltönen. */
 :root {
   color-scheme: light;
+  --ecken: 3px;
   /* Himmel und Landschaft */
   --h1: #b7c6e6; --h2: #ecd3dc; --h3: #ffd9b0; --glut: #fff0c4;
   --b1: #c6a9bd; --b2: #9c83a6; --b3: #6d6190; --nebel: #f3cdbb;
@@ -55,7 +56,7 @@ button, select { font: inherit; color: inherit; cursor: pointer; }
 .werkzeuge { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .werkzeuge label { font-size: 15px; color: var(--leise); }
 .zahl, .feld {
-  min-height: 38px; padding: 4px 13px; font-size: 15px; border: 1px solid transparent; border-radius: 20px; background: transparent;
+  min-height: 38px; padding: 4px 13px; font-size: 15px; border: 1px solid transparent; border-radius: var(--ecken); background: transparent;
 }
 .zahl b { margin-left: 5px; opacity: .75; }
 .zahl:hover, .zahl[aria-pressed="true"], .feld { background: var(--karte); }
@@ -65,7 +66,7 @@ button, select { font: inherit; color: inherit; cursor: pointer; }
 /* Eigene GitHub Pages, nur nach Anmeldung */
 .eigene-seiten {
   flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 2px 16px; padding: 7px 16px;
-  font-size: 15px; color: var(--leise); background: var(--karte); border: 1px solid var(--rand); border-radius: 20px;
+  font-size: 15px; color: var(--leise); background: var(--karte); border: 1px solid var(--rand); border-radius: var(--ecken);
 }
 .eigene-seiten[hidden] { display: none; }
 .eigene-seiten a { color: var(--knopf); text-underline-offset: 3px; }
@@ -78,7 +79,7 @@ main.wrap { padding-block: 10px max(430px, 31vw); }
 }
 .karte {
   position: relative; display: flex; flex-direction: column; gap: 9px; overflow: hidden; padding: 22px 24px 20px;
-  background: var(--karte); border: 1px solid var(--rand); border-radius: 26px 26px 10px 10px;
+  background: var(--karte); border: 1px solid var(--rand); border-radius: var(--ecken);
   box-shadow: 0 14px 30px -14px rgba(8, 6, 35, .6); transition: translate .25s;
 }
 .karte:hover { translate: 0 -4px; }
@@ -111,7 +112,7 @@ main.wrap { padding-block: 10px max(430px, 31vw); }
 .tags { display: flex; flex-wrap: wrap; gap: 0 12px; font-size: 15px; color: var(--leise); }
 .links { display: flex; flex-wrap: wrap; gap: 8px; }
 .push, .links a {
-  display: inline-flex; align-items: center; min-height: 40px; padding: 6px 16px; border-radius: 20px;
+  display: inline-flex; align-items: center; min-height: 40px; padding: 6px 16px; border-radius: var(--ecken);
   font-size: 15px; font-weight: 600; text-decoration: none; white-space: pre;
   color: var(--knopf); background: transparent; border: 1px solid color-mix(in srgb, var(--knopf) 55%, transparent);
 }
@@ -125,7 +126,7 @@ main.wrap { padding-block: 10px max(430px, 31vw); }
 .push:disabled { opacity: .6; cursor: wait; }
 .leer {
   max-width: 420px; margin: 0 auto; padding: 18px 24px; text-align: center;
-  background: var(--karte); border: 1px solid var(--rand); border-radius: 26px 26px 10px 10px;
+  background: var(--karte); border: 1px solid var(--rand); border-radius: var(--ecken);
 }
 
 /* Fuß: der dunkle Boden der Landschaft läuft hier weiter */
