@@ -108,6 +108,8 @@ async function anreichern(p) {
   }
   // "aenderungenZeigen": false blendet die Liste der letzten Commits aus.
   if (github && p.aenderungenZeigen === false) github.aenderungen = [];
+  // "websiteZeigen": false: Die Adresse auch nicht in die öffentliche data.json schreiben.
+  if (github && p.websiteZeigen === false) github.homepage = null;
   const aus = github ? await projektDatei(p.repo) : {};
   return {
     ...p,
