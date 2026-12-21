@@ -2,6 +2,9 @@
   "titel": "Meine Projekte",
   "untertitel": "Alle Projekte von Nastja mit ihrem aktuellen Stand",
   "github": "Anii-Anko",
+  "ausblenden": [
+    "sha256:3f5b79a8d525a33b27764b98c138e22db5e7c15f0d48d17d977af259a04a68d0"
+  ],
   "projekte": [
     {
       "name": "WWM Builds",
@@ -83,14 +86,12 @@
       "verstecken": true
     },
     {
-      "name": "Forum Remyth",
-      "repo": "forum-remyth",
+      "name": "Privates Forum",
       "status": "pausiert",
       "beschreibung": "Überarbeitung eines Forums: Design und Technik.",
       "stand": "Design-Überarbeitung in Arbeit, Details bleiben vorerst privat.",
       "naechsteSchritte": [],
       "tags": [
-        "Privat",
         "Forum",
         "Design"
       ],
