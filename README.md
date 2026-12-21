@@ -14,6 +14,7 @@ Eine Seite auf GitHub Pages, die alle meine Projekte mit ihrem aktuellen Stand z
   - Bei `aktiv` und `pausiert` entscheidet automatisch der letzte Commit: länger als 30 Tage
     nichts passiert heißt „pausiert“, sonst „aktiv“. Mit `statusFest: true` gilt immer der eingetragene Status.
   - `art` (optional): `idee` oder `auftrag` (Kundenprojekt), erscheint als zusätzliches Abzeichen
+  - `websiteZeigen: false` blendet den automatischen Website-Link aus GitHub aus
   - `verstecken: true` blendet ein Projekt aus
   - `aenderungenZeigen: false` blendet die Liste der letzten Commits aus
 - Die GitHub Action (`.github/workflows/pages.yml`) holt bei jedem Push auf `main`

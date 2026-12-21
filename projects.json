@@ -11,19 +11,16 @@
       "repo": "wwm-builds",
       "status": "live",
       "beschreibung": "Gilden-Builds für Where Winds Meet: Rotationen, Tastenbelegung, Rotations-Trainer.",
-      "stand": "Website läuft (Branch „website“), Datenbank auf Supabase. Zuletzt dazugekommen: Mini-Profile mit Stats und Abzeichen, Videogalerie, Build-Wünsche mit Herzchen, Feedback mit Kommentaren.",
+      "stand": "Website läuft.",
       "naechsteSchritte": [],
       "tags": [
+        "Privat",
         "Website",
         "Supabase",
         "Gilde"
       ],
-      "links": [
-        {
-          "titel": "Website",
-          "url": "https://anii-anko.github.io/wwm-builds/"
-        }
-      ]
+      "links": [],
+      "websiteZeigen": false
     },
     {
       "name": "Storybound",
@@ -57,7 +54,7 @@
       "repo": "app-rpg-archive",
       "status": "pausiert",
       "beschreibung": "Tracker für Foren-Rollenspiele: Foren, Schreibpartner, Charaktere, Szenen, Posts, Wörter und Zeichen.",
-      "stand": "Anmeldung (auch über Discord), Foren-, Charakter- und Szenenverwaltung funktionieren. Zuletzt wurden Dashboard und Post-Workflow überarbeitet.",
+      "stand": "Anmeldung (auch über Discord), Foren-, Charakter- und Szenenverwaltung funktionieren.",
       "naechsteSchritte": [],
       "tags": [
         "Svelte",
