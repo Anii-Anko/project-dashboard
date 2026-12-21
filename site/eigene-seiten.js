@@ -80,13 +80,13 @@ async function zeigeSeiten() {
     await gestartet;
     const seiten = await holeSeiten(zustand.daten.github);
     inhalt = seiten.length
-      ? el("div", { class: "links" }, seiten.map((s) => el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.name)))
-      : el("p", {}, "Keine GitHub Pages gefunden.");
+      ? seiten.map((s) => el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.name))
+      : [el("span", {}, "keine gefunden")];
   } catch {
-    inhalt = el("p", {}, "GitHub antwortet gerade nicht, bitte später neu laden.");
+    inhalt = [el("span", {}, "GitHub antwortet gerade nicht, bitte später neu laden.")];
   }
   if (!angemeldet) return;
-  seitenBox.replaceChildren(el("h2", {}, "Meine GitHub Pages"), el("p", {}, "Nur für dich sichtbar"), inhalt);
+  seitenBox.replaceChildren(el("span", { title: "Nur für dich sichtbar" }, "🔒 Meine GitHub Pages:"), ...inhalt);
   seitenBox.hidden = false;
 }
 
