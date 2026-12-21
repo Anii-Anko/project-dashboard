@@ -15,35 +15,33 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <button type="button" class="modus" id="modus"></button>
-  <header class="kopf">
-    <div class="wrap">
-      <div class="zier" aria-hidden="true"><span></span>✦<span></span></div>
-      <h1><a id="titel" href="./">Anii's Projekte</a></h1>
-      <p id="untertitel" class="untertitel"></p>
-      <div class="zahlen" id="zahlen"></div>
-      <div class="zier unten" aria-hidden="true"><span></span>❖<span></span></div>
+  <header class="wrap">
+    <div class="kopf">
+      <div class="kopf-zeile">
+        <h1><a id="titel" href="./">Anii's Projekte</a></h1>
+        <section id="eigene-seiten" class="eigene-seiten" aria-label="Meine GitHub Pages" hidden></section>
+        <button type="button" class="modus" id="modus"></button>
+      </div>
+      <div class="kopf-zeile werkzeuge">
+        <div class="zahlen" id="zahlen" role="group" aria-label="Nach Status filtern"></div>
+        <div class="sortierung" id="sortierung" role="group" aria-label="Sortieren nach">
+          <span class="sortierung-titel" aria-hidden="true">Sortieren:</span>
+          <button type="button" data-wert="aenderung" aria-pressed="true">Zuletzt bearbeitet</button>
+          <button type="button" data-wert="name" aria-pressed="false">Name</button>
+          <button type="button" data-wert="status" aria-pressed="false">Status</button>
+          <button type="button" data-wert="pushes" aria-pressed="false">Meiste Pushes</button>
+        </div>
+      </div>
     </div>
   </header>
 
   <main class="wrap">
-    <section id="eigene-seiten" class="eigene-seiten" aria-label="Meine GitHub Pages" hidden></section>
-
-    <div class="werkzeuge">
-      <span class="sortierung-titel">Sortieren nach</span>
-      <div class="sortierung" id="sortierung" role="group" aria-label="Sortieren nach">
-        <button type="button" data-wert="aenderung" aria-pressed="true">Zuletzt bearbeitet</button>
-        <button type="button" data-wert="name" aria-pressed="false">Name</button>
-        <button type="button" data-wert="status" aria-pressed="false">Status</button>
-        <button type="button" data-wert="pushes" aria-pressed="false">Meiste Pushes</button>
-      </div>
-    </div>
-
     <div id="liste" class="liste" aria-live="polite"></div>
     <p id="leer" class="leer" hidden>Keine Projekte gefunden.</p>
   </main>
 
   <footer class="wrap fuss">
+    <span id="zuletzt"></span>
     <span id="aktualisiert"></span>
     <button type="button" id="anmelden" class="anmelden">Anmelden</button>
     <span id="anmelde-hinweis" role="status"></span>

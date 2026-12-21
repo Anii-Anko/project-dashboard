@@ -176,7 +176,7 @@ function zeichneZahlen(projekte) {
   const zaehle = (st) => projekte.filter((p) => statusVon(p) === st).length;
   const letzte = projekte.map(letzteAenderung).filter(Boolean).sort().pop();
   const box = document.getElementById("zahlen");
-  // Die Kästchen sind gleichzeitig der Filter. Nochmal klicken zeigt wieder alle.
+  // Die kleinen Knöpfe sind gleichzeitig der Filter. Nochmal klicken zeigt wieder alle.
   const kaestchen = (st, zahl, text) => {
     const aktiv = zustand.filter === st;
     const b = el("button", {
@@ -198,8 +198,8 @@ function zeichneZahlen(projekte) {
     kaestchen("pausiert", zaehle("pausiert"), "pausiert"),
     zaehle("fertig") > 0 && kaestchen("fertig", zaehle("fertig"), "erledigt"),
     zaehle("archiviert") > 0 && kaestchen("archiviert", zaehle("archiviert"), "archiviert"),
-    letzte && el("div", { class: "zahl" }, el("b", {}, relativ(letzte)), el("span", {}, "zuletzt gearbeitet")),
   ].filter(Boolean));
+  document.getElementById("zuletzt").textContent = letzte ? `Zuletzt gearbeitet: ${relativ(letzte)} ·` : "";
 }
 
 function zeichneListe() {
@@ -242,7 +242,6 @@ async function start() {
     document.getElementById("titel").textContent = d.titel;
     document.title = d.titel;
   }
-  document.getElementById("untertitel").textContent = d.untertitel || "";
   if (d.aktualisiert) {
     document.getElementById("aktualisiert").textContent =
       `Stand der Daten: ${datumFormat.format(new Date(d.aktualisiert))}`;
