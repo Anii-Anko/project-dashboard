@@ -11,36 +11,49 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cinzel+Decorative:wght@700&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Mulish:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="wrap">
-    <div class="kopf">
-      <div class="kopf-zeile">
-        <h1><a id="titel" href="./">Anii's Projekte</a></h1>
-        <section id="eigene-seiten" class="eigene-seiten" aria-label="Meine GitHub Pages" hidden></section>
-        <button type="button" class="modus" id="modus"></button>
-      </div>
-      <div class="kopf-zeile werkzeuge">
-        <div class="zahlen" id="zahlen" role="group" aria-label="Nach Status filtern"></div>
-        <div class="sortierung" id="sortierung" role="group" aria-label="Sortieren nach">
-          <span class="sortierung-titel" aria-hidden="true">Sortieren:</span>
-          <button type="button" data-wert="aenderung" aria-pressed="true">Zuletzt bearbeitet</button>
-          <button type="button" data-wert="name" aria-pressed="false">Name</button>
-          <button type="button" data-wert="status" aria-pressed="false">Status</button>
-          <button type="button" data-wert="pushes" aria-pressed="false">Meiste Pushes</button>
-        </div>
-      </div>
-    </div>
-  </header>
+  <div class="buehne">
+    <svg aria-hidden="true" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" class="landschaft">
+      <defs>
+      <linearGradient id="berg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--t);stop-opacity:0.28"/><stop offset="0.5" style="stop-color:var(--t);stop-opacity:0.098"/><stop offset="1" style="stop-color:var(--t);stop-opacity:0"/></linearGradient>
+      <linearGradient id="berg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--t);stop-opacity:0.5"/><stop offset="0.5" style="stop-color:var(--t);stop-opacity:0.175"/><stop offset="1" style="stop-color:var(--t);stop-opacity:0"/></linearGradient>
+      <linearGradient id="berg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--t);stop-opacity:0.8"/><stop offset="0.5" style="stop-color:var(--t);stop-opacity:0.27999999999999997"/><stop offset="1" style="stop-color:var(--t);stop-opacity:0"/></linearGradient>
+      <linearGradient id="berg4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--t);stop-opacity:1"/><stop offset="0.5" style="stop-color:var(--t);stop-opacity:0.35"/><stop offset="1" style="stop-color:var(--t);stop-opacity:0"/></linearGradient>
+      </defs>
+      <circle cx="1130" cy="640" r="74" fill="var(--siegel)"/>
+      <path d="M0 1000L0 765L12 764L25 760L38 752L50 740L62 735L75 744L88 759L100 757L112 771L125 787L138 797L150 791L162 778L175 773L188 783L200 771L212 778L225 776L238 764L250 746L262 749L275 758L288 762L300 745L312 741L325 735L338 748L350 749L362 752L375 744L388 738L400 732L412 724L425 739L438 739L450 739L462 725L475 733L488 741L500 734L512 724L525 733L538 735L550 731L562 750L575 756L588 758L600 772L612 781L625 810L638 822L650 812L662 807L675 791L688 784L700 789L712 783L725 770L738 785L750 788L762 776L775 741L788 746L800 730L812 718L825 711L838 696L850 704L862 702L875 724L888 728L900 732L912 744L925 734L938 734L950 726L962 715L975 716L988 711L1000 721L1012 732L1025 750L1038 777L1050 792L1062 803L1075 816L1088 813L1100 809L1112 805L1125 808L1138 802L1150 785L1162 787L1175 810L1188 808L1200 824L1212 818L1225 796L1238 787L1250 768L1262 753L1275 756L1288 768L1300 769L1312 769L1325 790L1338 800L1350 811L1362 813L1375 825L1388 808L1400 802L1412 812L1425 810L1438 831L1450 842L1462 857L1475 860L1488 862L1500 873L1512 871L1525 878L1538 889L1550 884L1562 871L1575 877L1588 864L1600 848L1600 1000Z" fill="url(#berg1)"/>
+      <path d="M0 1000L0 866L12 859L25 857L38 873L50 876L62 870L75 877L88 862L100 852L112 848L125 853L138 847L150 844L162 845L175 844L188 841L200 851L212 839L225 843L238 847L250 842L262 849L275 853L288 845L300 846L312 847L325 855L338 873L350 888L362 884L375 877L388 874L400 887L412 889L425 882L438 879L450 866L462 869L475 880L488 880L500 872L512 870L525 882L538 895L550 902L562 891L575 896L588 892L600 884L612 868L625 865L638 855L650 855L662 853L675 859L688 866L700 862L712 870L725 865L738 872L750 862L762 883L775 893L788 892L800 896L812 911L825 911L838 912L850 904L862 898L875 895L888 895L900 883L912 877L925 865L938 868L950 861L962 859L975 863L988 869L1000 861L1012 844L1025 846L1038 845L1050 846L1062 844L1075 850L1088 852L1100 855L1112 847L1125 838L1138 832L1150 843L1162 821L1175 813L1188 797L1200 793L1212 805L1225 800L1238 797L1250 797L1262 799L1275 818L1288 815L1300 817L1312 824L1325 831L1338 823L1350 819L1362 823L1375 816L1388 796L1400 784L1412 770L1425 765L1438 774L1450 768L1462 769L1475 769L1488 780L1500 793L1512 796L1525 793L1538 796L1550 807L1562 813L1575 835L1588 830L1600 839L1600 1000Z" fill="url(#berg2)"/>
+      <path d="M0 1000L0 911L12 907L25 913L38 911L50 920L62 915L75 920L88 920L100 925L112 927L125 935L138 940L150 940L162 943L175 935L188 933L200 934L212 929L225 933L238 932L250 942L262 947L275 952L288 955L300 946L312 944L325 935L338 938L350 941L362 942L375 937L388 939L400 929L412 934L425 931L438 926L450 920L462 930L475 931L488 935L500 930L512 933L525 928L538 929L550 920L562 919L575 925L588 915L600 914L612 916L625 910L638 905L650 903L662 892L675 889L688 884L700 872L712 873L725 869L738 866L750 872L762 873L775 879L788 880L800 884L812 878L825 879L838 884L850 891L862 890L875 884L888 882L900 884L912 880L925 883L938 884L950 875L962 871L975 863L988 867L1000 866L1012 866L1025 874L1038 884L1050 889L1062 884L1075 883L1088 889L1100 894L1112 899L1125 901L1138 909L1150 917L1162 912L1175 917L1188 923L1200 934L1212 938L1225 939L1238 940L1250 933L1262 942L1275 947L1288 949L1300 951L1312 946L1325 944L1338 944L1350 955L1362 963L1375 967L1388 958L1400 960L1412 944L1425 939L1438 937L1450 934L1462 931L1475 921L1488 926L1500 924L1512 920L1525 925L1538 922L1550 911L1562 913L1575 919L1588 915L1600 914L1600 1000Z" fill="url(#berg3)"/>
+      <path d="M0 1000L0 963L12 960L25 960L38 958L50 957L62 958L75 957L88 956L100 954L112 953L125 951L138 953L150 951L162 951L175 954L188 957L200 956L212 956L225 956L238 958L250 962L262 962L275 960L288 960L300 963L312 963L325 961L338 958L350 959L362 958L375 959L388 960L400 961L412 959L425 959L438 959L450 958L462 956L475 957L488 957L500 959L512 958L525 957L538 959L550 960L562 964L575 968L588 969L600 970L612 972L625 971L638 970L650 971L662 970L675 969L688 968L700 968L712 970L725 973L738 976L750 976L762 978L775 975L788 977L800 976L812 976L825 976L838 974L850 972L862 972L875 971L888 973L900 975L912 972L925 972L938 971L950 969L962 971L975 972L988 970L1000 970L1012 970L1025 971L1038 974L1050 974L1062 976L1075 977L1088 977L1100 977L1112 981L1125 983L1138 985L1150 986L1162 986L1175 985L1188 984L1200 985L1212 988L1225 989L1238 989L1250 989L1262 988L1275 990L1288 986L1300 986L1312 986L1325 985L1338 987L1350 989L1362 991L1375 991L1388 994L1400 995L1412 998L1425 1001L1438 1000L1450 1001L1462 999L1475 1000L1488 1002L1500 1002L1512 1003L1525 1001L1538 998L1550 994L1562 996L1575 996L1588 998L1600 996L1600 1000Z" fill="url(#berg4)"/>
+      <path transform="translate(-60 -30)" d="M520 640q14-12 24 0q10-12 24 0M582 616q11-9 19 0q8-9 19 0M632 652q9-8 16 0q7-8 16 0" fill="none" stroke="var(--vogel)" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
 
-  <main class="wrap">
-    <div id="liste" class="liste" aria-live="polite"></div>
-    <p id="leer" class="leer" hidden>Keine Projekte gefunden.</p>
-  </main>
+    <header class="wrap kopf">
+      <h1><a id="titel" href="./">Anii's Projekte</a></h1>
+      <div class="zahlen" id="zahlen" role="group" aria-label="Nach Status filtern"></div>
+      <div class="werkzeuge">
+        <label for="sortierung">Sortieren</label>
+        <select id="sortierung" class="feld">
+          <option value="aenderung">Zuletzt bearbeitet</option>
+          <option value="name">Name</option>
+          <option value="status">Status</option>
+          <option value="pushes">Meiste Pushes</option>
+        </select>
+        <button type="button" class="feld" id="modus"></button>
+      </div>
+      <section id="eigene-seiten" class="eigene-seiten" aria-label="Meine GitHub Pages" hidden></section>
+    </header>
 
-  <footer class="wrap fuss">
+    <main class="wrap">
+      <div id="liste" class="liste" aria-live="polite"></div>
+      <p id="leer" class="leer" hidden>Keine Projekte gefunden.</p>
+    </main>
+  </div>
+
+  <footer class="fuss">
     <span id="zuletzt"></span>
     <span id="aktualisiert"></span>
     <button type="button" id="anmelden" class="anmelden">Anmelden</button>

@@ -8,6 +8,7 @@
   "projekte": [
     {
       "name": "WWM Builds",
+      "symbol": "schwerter",
       "repo": "wwm-builds",
       "status": "live",
       "beschreibung": "Gilden-Builds für Where Winds Meet: Rotationen, Tastenbelegung, Rotations-Trainer, Raid-Planer.",
@@ -24,6 +25,7 @@
     },
     {
       "name": "Storybound",
+      "symbol": "buch",
       "repo": "storybound-forum",
       "status": "pausiert",
       "beschreibung": "Forensoftware für Post-by-Post-Rollenspiel.",
@@ -39,6 +41,7 @@
     },
     {
       "name": "Schreib-App",
+      "symbol": "feder",
       "repo": "schreib-app",
       "status": "aktiv",
       "beschreibung": "Offline-fähige Schreib-App (PWA).",
@@ -52,6 +55,7 @@
     },
     {
       "name": "RPG Tracker (App)",
+      "symbol": "wuerfel",
       "repo": "app-rpg-archive",
       "status": "pausiert",
       "beschreibung": "Tracker für Foren-Rollenspiele: Foren, Schreibpartner, Charaktere, Szenen, Posts, Wörter und Zeichen.",
@@ -66,6 +70,7 @@
     },
     {
       "name": "RPG Tracker (Google Sheets)",
+      "symbol": "tabelle",
       "status": "live",
       "beschreibung": "Foren-Rollenspiele, Charaktere, Szenen und Posts im Blick behalten.",
       "stand": "Läuft als Tabelle in Google Sheets.",
@@ -83,6 +88,7 @@
     },
     {
       "name": "Storybound (SvelteKit)",
+      "symbol": "buch",
       "repo": "app-storybound",
       "status": "pausiert",
       "beschreibung": "Erste Version von Storybound als SvelteKit-App mit Supabase.",
@@ -98,6 +104,7 @@
     },
     {
       "name": "Privates Forum",
+      "symbol": "tor",
       "status": "pausiert",
       "beschreibung": "Bearbeitung eines privaten Forums.",
       "stand": "Design-Überarbeitung in Arbeit.",
@@ -112,6 +119,7 @@
     },
     {
       "name": "Discord Bot",
+      "symbol": "roboter",
       "status": "planung",
       "beschreibung": "Überarbeitung eines privaten Discord-Bots.",
       "stand": "In Planung.",
@@ -126,6 +134,7 @@
     },
     {
       "name": "TFT Template",
+      "symbol": "kristall",
       "status": "planung",
       "stand": "In Planung.",
       "naechsteSchritte": [],
@@ -137,6 +146,7 @@
     },
     {
       "name": "Hochzeitsplaner für Moderatoren",
+      "symbol": "ringe",
       "status": "planung",
       "beschreibung": "Planungs- und Kontaktwerkzeug für Hochzeitsmoderatoren.",
       "stand": "In Planung.",
@@ -150,6 +160,7 @@
     },
     {
       "name": "Idle Game",
+      "symbol": "sanduhr",
       "repo": "idle-game",
       "status": "planung",
       "beschreibung": "Ein geheimnisvolles Spiel. Mehr wird noch nicht verraten.",
