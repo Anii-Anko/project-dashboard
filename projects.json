@@ -60,7 +60,12 @@
         "Google Sheets",
         "Rollenspiel"
       ],
-      "links": []
+      "links": [
+        {
+          "titel": "Tabelle",
+          "url": "https://docs.google.com/spreadsheets/d/1hom1FufijMZEWSMI6vnp796Aw7Rc_oYdkDTdhW2kEeI/edit"
+        }
+      ]
     },
     {
       "name": "Storybound (SvelteKit)",
