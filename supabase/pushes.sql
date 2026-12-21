@@ -1,5 +1,5 @@
 -- Pushes für die Projektübersicht: Besucher können ein Projekt "pushen",
--- um zu zeigen, dass sie es sich eher fertig wünschen. Ein Push pro Browser.
+-- um zu zeigen, dass sie es sich eher fertig wünschen. Ein Push pro Browser und Tag (siehe pushes-taeglich.sql).
 -- Kein direkter Zugriff auf die Tabelle, nur über die zwei Funktionen unten.
 
 create table if not exists public.projekt_pushes (

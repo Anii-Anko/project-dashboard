@@ -61,8 +61,10 @@ function pushKnopf(p) {
   const info = zustand.pushes[key] || { anzahl: 0, gepusht: false };
   const b = el("button", {
     type: "button", class: "push", "aria-pressed": String(info.gepusht),
-    title: info.gepusht ? "Push zurücknehmen" : "Pushen: Ich hätte das gern eher fertig",
-  }, el("span", { "aria-hidden": "true" }, "🔥"), info.gepusht ? " Gepusht" : " Pushen",
+    title: info.gepusht
+      ? "Heute schon gepusht. Morgen kannst du wieder pushen. Klick nimmt den heutigen Push zurück."
+      : "Pushen: Ich hätte das gern eher fertig. Geht einmal pro Tag.",
+  }, el("span", { "aria-hidden": "true" }, "🔥"), info.gepusht ? " Heute gepusht" : " Pushen",
     el("span", { class: "push-zahl" }, String(info.anzahl)));
   b.addEventListener("click", async () => {
     b.disabled = true;
