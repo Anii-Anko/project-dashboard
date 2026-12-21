@@ -173,6 +173,19 @@ a:hover { color: var(--gold); }
   background: color-mix(in srgb, var(--gold) 10%, transparent);
   border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
 }
+.fuss-zeile { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.push {
+  margin-left: auto; font-family: "Cinzel", serif; font-size: .8rem; letter-spacing: .04em; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 4px; padding: 5px 6px 5px 12px; border-radius: 4px;
+  color: var(--text); background: var(--karte); border: 1px solid var(--rand); box-shadow: var(--schatten);
+}
+.push:hover { border-color: var(--gold); }
+.push[aria-pressed="true"] { background: linear-gradient(180deg, var(--gold-hell), var(--gold)); border-color: var(--gold); color: #2a1c08; }
+.push:disabled { opacity: .6; cursor: wait; }
+.push-zahl {
+  min-width: 1.6em; margin-left: 6px; padding: 0 6px; border-radius: 3px; text-align: center;
+  background: color-mix(in srgb, var(--gold) 18%, transparent); font-family: "EB Garamond", serif; font-size: .95rem;
+}
 .links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 1rem; }
 .links a::before { content: "➶ "; color: var(--gold); text-decoration: none; display: inline-block; margin-right: 2px; }
 .leer, .fuss { color: var(--leise); font-style: italic; }
