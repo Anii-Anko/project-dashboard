@@ -110,8 +110,8 @@
     },
     {
       "name": "Discord Bot",
-      "status": "aktiv",
-      "beschreibung": "Ein privater Discord-Bot.",
+      "status": "planung",
+      "beschreibung": "Überarbeitung eines privaten Discord-Bots.",
       "naechsteSchritte": [],
       "tags": [
         "Discord",

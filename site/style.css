@@ -9,10 +9,10 @@
   --gold: #a8782a;
   --gold-hell: #d4a94f;
   --akzent: #7a3b2e;
-  --aktiv: #2f7d4a;
-  --live: #b0461f;
+  --aktiv: #b5791a;
+  --live: #2f7d4a;
   --auftrag: #1f6f78;
-  --pausiert: #a8651a;
+  --pausiert: #8a7766;
   --idee: #2e5f9e;
   --fertig: #7a4fb0;
   --archiviert: #7d7468;
@@ -35,10 +35,10 @@
     --gold: #d8b25e;
     --gold-hell: #f0d48a;
     --akzent: #e7c27a;
-    --aktiv: #6fd39a;
-    --live: #ff9a5c;
+    --aktiv: #f2c14e;
+    --live: #6fd39a;
     --auftrag: #5fd0d8;
-    --pausiert: #f0b45c;
+    --pausiert: #a59a8c;
     --idee: #82b6ff;
     --fertig: #c6a4ff;
     --archiviert: #9a93a8;
@@ -127,7 +127,7 @@ a:hover { color: var(--gold); }
 .sortierung select { padding: 6px 8px; border-radius: 4px; font-style: normal; }
 
 /* Karten wie Seiten aus einem alten Buch */
-.liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; }
+.liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; grid-auto-rows: 1fr; }
 .karte {
   --ecke: color-mix(in srgb, var(--gold) 80%, transparent);
   position: relative;
