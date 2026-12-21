@@ -112,6 +112,8 @@ async function anreichern(p) {
   return {
     ...p,
     ...aus,
+    // "live" in projects.json gilt immer, auch wenn die PROJEKT.md etwas anderes sagt.
+    status: p.status === "live" ? "live" : aus.status || p.status,
     beschreibung: aus.beschreibung || p.beschreibung || github?.beschreibung || "",
     github,
   };

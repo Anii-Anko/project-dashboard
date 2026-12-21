@@ -9,7 +9,7 @@
     {
       "name": "WWM Builds",
       "repo": "wwm-builds",
-      "status": "aktiv",
+      "status": "live",
       "beschreibung": "Gilden-Builds für Where Winds Meet: Rotationen, Tastenbelegung, Rotations-Trainer.",
       "stand": "Website läuft (Branch „website“), Datenbank auf Supabase. Zuletzt dazugekommen: Mini-Profile mit Stats und Abzeichen, Videogalerie, Build-Wünsche mit Herzchen, Feedback mit Kommentaren.",
       "naechsteSchritte": [],
@@ -68,7 +68,7 @@
     },
     {
       "name": "RPG Tracker (Google Sheets)",
-      "status": "fertig",
+      "status": "live",
       "beschreibung": "Vorversion des RPG Trackers als Google-Tabelle: Foren-Rollenspiele, Charaktere, Szenen und Posts im Blick behalten.",
       "stand": "Läuft als Tabelle in Google Sheets.",
       "naechsteSchritte": [],
