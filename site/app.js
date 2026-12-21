@@ -102,13 +102,13 @@ function zeichneZahlen(projekte) {
   const zaehle = (st) => projekte.filter((p) => statusVon(p) === st).length;
   const letzte = projekte.map(letzteAenderung).filter(Boolean).sort().pop();
   const box = document.getElementById("zahlen");
-  box.replaceChildren(
+  box.replaceChildren(...[
     el("div", { class: "zahl" }, el("b", {}, String(projekte.length)), el("span", {}, "Projekte")),
     el("div", { class: "zahl" }, el("b", {}, String(zaehle("aktiv"))), el("span", {}, "aktiv")),
     el("div", { class: "zahl" }, el("b", {}, String(zaehle("pausiert"))), el("span", {}, "pausiert")),
     zaehle("fertig") > 0 && el("div", { class: "zahl" }, el("b", {}, String(zaehle("fertig"))), el("span", {}, "erledigt")),
-    letzte && el("div", { class: "zahl" }, el("b", {}, relativ(letzte)), el("span", {}, "zuletzt gearbeitet"))
-  );
+    letzte && el("div", { class: "zahl" }, el("b", {}, relativ(letzte)), el("span", {}, "zuletzt gearbeitet")),
+  ].filter(Boolean));
 }
 
 function zeichneFilter(projekte) {
