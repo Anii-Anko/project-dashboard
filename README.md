@@ -12,6 +12,7 @@ Eine Seite auf GitHub Pages, die alle meine Projekte mit ihrem aktuellen Stand z
   - `naechsteSchritte`: Liste mit den nächsten Schritten (optional)
   - `tags`, `links` (`{ "titel": "...", "url": "https://..." }`)
   - `verstecken: true` blendet ein Projekt aus
+  - `aenderungenZeigen: false` blendet die Liste der letzten Commits aus
 - Die GitHub Action (`.github/workflows/pages.yml`) holt bei jedem Push auf `main`
   und einmal täglich die aktuellen Daten von GitHub (letzte Änderung, Sprache,
   offene Issues, letzter Commit) und veröffentlicht die Seite.
