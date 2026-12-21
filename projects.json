@@ -23,7 +23,7 @@
       ]
     },
     {
-      "name": "Storybound (Laravel)",
+      "name": "Storybound",
       "repo": "storybound-forum",
       "status": "aktiv",
       "beschreibung": "Forensoftware für Post-by-Post-Rollenspiel (Laravel, Livewire), läuft auf normalem Shared Hosting.",
@@ -79,7 +79,8 @@
         "Supabase",
         "Forum"
       ],
-      "links": []
+      "links": [],
+      "verstecken": true
     },
     {
       "name": "Forum Remyth",
