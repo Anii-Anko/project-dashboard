@@ -2,12 +2,22 @@ const STATUS = {
   live: { text: "Live", farbe: "var(--live)", rang: 0 },
   aktiv: { text: "In Arbeit", farbe: "var(--aktiv)", rang: 0.5 },
   neu: { text: "Neu", farbe: "var(--neu)", rang: 1 },
-  idee: { text: "Idee", farbe: "var(--idee)", rang: 2 },
-  auftrag: { text: "Auftrag", farbe: "var(--auftrag)", rang: 2.5 },
+  planung: { text: "In Planung", farbe: "var(--idee)", rang: 2 },
   pausiert: { text: "Pausiert", farbe: "var(--pausiert)", rang: 3 },
   fertig: { text: "✓ Erledigt", farbe: "var(--fertig)", rang: 4 },
   archiviert: { text: "Archiviert", farbe: "var(--archiviert)", rang: 5 },
 };
+
+// Art eines Projekts, zusätzlich zum Status: Idee oder Auftrag (Kundenprojekt).
+const ART = {
+  idee: { text: "Idee", farbe: "var(--idee)" },
+  auftrag: { text: "Auftrag", farbe: "var(--auftrag)" },
+};
+
+function artVon(p) {
+  const art = p.art || p.status;
+  return ART[art] ? art : null;
+}
 
 const zustand = { daten: null, filter: "alle", suche: "", sortierung: "aenderung", pushes: {} };
 
@@ -108,6 +118,7 @@ const PAUSE_NACH_TAGEN = 30;
 function statusVon(p) {
   if (p.github?.archiviert) return "archiviert";
   if (p.status === "erledigt") return "fertig";
+  if (p.status === "idee" || p.status === "auftrag") return "planung";
   const st = STATUS[p.status] ? p.status : "aktiv";
   // Aktiv und pausiert richten sich nach dem letzten Commit, wenn GitHub ein Datum liefert.
   const zuletzt = p.github?.letzteAenderung;
@@ -140,7 +151,10 @@ function karte(p) {
   return el(
     "article",
     { class: "karte", style: `--farbe: ${s.farbe}` },
-    el("div", { class: "karte-kopf" }, el("h2", {}, p.name), el("span", { class: "status" }, s.text)),
+    el("div", { class: "karte-kopf" }, el("h2", {}, p.name),
+      el("span", { class: "abzeichen" },
+        artVon(p) && el("span", { class: "status art", style: `--farbe: ${ART[artVon(p)].farbe}` }, ART[artVon(p)].text),
+        el("span", { class: "status" }, s.text))),
     p.beschreibung && el("p", { class: "beschreibung" }, p.beschreibung),
     p.stand && el("p", { class: "stand" }, el("strong", {}, "Aktueller Stand"), p.stand),
     p.naechsteSchritte?.length > 0 &&
@@ -173,6 +187,7 @@ function zeichneZahlen(projekte) {
     el("div", { class: "zahl" }, el("b", {}, String(projekte.length)), el("span", {}, "Projekte")),
     el("div", { class: "zahl" }, el("b", {}, String(zaehle("aktiv"))), el("span", {}, "in Arbeit")),
     el("div", { class: "zahl" }, el("b", {}, String(zaehle("pausiert"))), el("span", {}, "pausiert")),
+    zaehle("planung") > 0 && el("div", { class: "zahl" }, el("b", {}, String(zaehle("planung"))), el("span", {}, "in Planung")),
     zaehle("live") > 0 && el("div", { class: "zahl" }, el("b", {}, String(zaehle("live"))), el("span", {}, "live")),
     zaehle("fertig") > 0 && el("div", { class: "zahl" }, el("b", {}, String(zaehle("fertig"))), el("span", {}, "erledigt")),
     letzte && el("div", { class: "zahl" }, el("b", {}, relativ(letzte)), el("span", {}, "zuletzt gearbeitet")),
