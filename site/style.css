@@ -20,10 +20,10 @@
     radial-gradient(ellipse at top, rgba(255,250,235,.9), transparent 60%),
     radial-gradient(ellipse at bottom, rgba(150,110,50,.18), transparent 70%),
     linear-gradient(var(--bg), var(--bg2));
-  color-scheme: light dark;
+  color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
+:root[data-theme="dark"] {
+    color-scheme: dark;
     --bg: #0d0f1e;
     --bg2: #151029;
     --karte: #1a1830;
@@ -51,13 +51,10 @@
       radial-gradient(ellipse at 70% -10%, rgba(120, 80, 200, .35), transparent 55%),
       radial-gradient(ellipse at 10% 110%, rgba(40, 90, 160, .3), transparent 55%),
       linear-gradient(var(--bg), var(--bg2));
-  }
 }
 * { box-sizing: border-box; }
 html { background: var(--hintergrund); background-color: var(--bg2); min-height: 100%; }
-@media (prefers-color-scheme: dark) {
-  html { background-size: 600px 600px, 600px 600px, 600px 600px, 600px 600px, 600px 600px, 600px 600px, 600px 600px, auto, auto, auto; }
-}
+html[data-theme="dark"] { background-size: 600px 600px, 600px 600px, 600px 600px, 600px 600px, 600px 600px, 600px 600px, 600px 600px, auto, auto, auto; }
 body {
   margin: 0;
   font: 19px/1.65 "Alegreya", Georgia, serif;
@@ -81,6 +78,13 @@ a:hover { color: var(--gold); }
 .zier span { height: 1px; width: min(180px, 30vw); background: linear-gradient(90deg, transparent, var(--gold)); }
 .zier span:last-child { background: linear-gradient(90deg, var(--gold), transparent); }
 .zier.unten { margin-top: 26px; }
+.modus {
+  position: absolute; top: 16px; right: 16px; z-index: 2;
+  font-size: 1.15rem; line-height: 1; padding: 8px 10px; border-radius: 6px; cursor: pointer;
+  color: var(--gold); background: var(--karte); border: 1px solid var(--rand); box-shadow: var(--schatten);
+}
+.modus:hover { border-color: var(--gold); }
+.modus:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
 .zahlen { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .zahl {
   background: var(--karte); border: 1px solid var(--rand); border-radius: 6px;
