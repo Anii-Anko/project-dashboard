@@ -37,7 +37,7 @@
       "links": []
     },
     {
-      "name": "RPG Tracker",
+      "name": "RPG Tracker (App)",
       "repo": "app-rpg-archive",
       "status": "pausiert",
       "beschreibung": "Tracker für Foren-Rollenspiele: Foren, Schreibpartner, Charaktere, Szenen, Posts, Wörter und Zeichen.",
@@ -46,6 +46,18 @@
       "tags": [
         "Svelte",
         "Supabase",
+        "Rollenspiel"
+      ],
+      "links": []
+    },
+    {
+      "name": "RPG Tracker (Google Sheets)",
+      "status": "fertig",
+      "beschreibung": "Vorversion des RPG Trackers als Google-Tabelle: Foren-Rollenspiele, Charaktere, Szenen und Posts im Blick behalten.",
+      "stand": "Läuft als Tabelle in Google Sheets. Die App-Version ist ein eigenes Projekt.",
+      "naechsteSchritte": [],
+      "tags": [
+        "Google Sheets",
         "Rollenspiel"
       ],
       "links": []
