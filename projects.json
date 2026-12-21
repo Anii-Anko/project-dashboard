@@ -151,7 +151,7 @@
     {
       "name": "Projektübersicht",
       "repo": "project-dashboard",
-      "status": "aktiv",
+      "status": "live",
       "beschreibung": "Diese Seite: alle Projekte auf einen Blick.",
       "stand": "Neu aufgesetzt mit GitHub Pages. Aktualisiert sich täglich automatisch.",
       "naechsteSchritte": [],
