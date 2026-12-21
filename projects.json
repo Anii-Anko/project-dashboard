@@ -124,6 +124,17 @@
       "geheim": true
     },
     {
+      "name": "TFT Template",
+      "status": "planung",
+      "stand": "In Planung.",
+      "naechsteSchritte": [],
+      "tags": [
+        "Privat"
+      ],
+      "links": [],
+      "geheim": true
+    },
+    {
       "name": "Hochzeitsplaner für Moderatoren",
       "status": "planung",
       "beschreibung": "Planungs- und Kontaktwerkzeug für Hochzeitsmoderatoren.",
