@@ -166,14 +166,6 @@ function karte(p) {
         el("ul", {}, gh.aenderungen.map((a) =>
           el("li", {}, el("span", { class: "datum" }, datumKurz.format(new Date(a.datum))), " ", a.text)))),
     p.tags?.length > 0 && el("div", { class: "tags" }, p.tags.map((t) => el("span", { class: "tag" }, t))),
-    el(
-      "div",
-      { class: "meta" },
-      geaendert && el("span", { title: datumFormat.format(new Date(geaendert)) }, `Bearbeitet ${relativ(geaendert)}`),
-      gh.sprache && el("span", {}, gh.sprache),
-      gh.offeneIssues > 0 && el("span", {}, `${gh.offeneIssues} offen`),
-      gh.privat && el("span", {}, "Privates Repo")
-    ),
     (links.length > 0 || pushKnopf(p)) && el("div", { class: "fuss-zeile" },
       el("div", { class: "links" }, links), pushKnopf(p))
   );
