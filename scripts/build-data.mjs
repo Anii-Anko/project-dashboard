@@ -6,6 +6,7 @@
 // die Angaben aus projects.json angezeigt.
 
 import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { createHash } from "node:crypto";
 
 const root = new URL("..", import.meta.url);
 const config = JSON.parse(await readFile(new URL("projects.json", root), "utf8"));
@@ -103,7 +104,7 @@ async function anreichern(p) {
       github.aenderungen = [];
       github.beschreibung = null;
     }
-    return { ...p, github };
+    return { ...p, repo: undefined, github: github && { ...github, url: null, homepage: null } };
   }
   const aus = github ? await projektDatei(p.repo) : {};
   return {
@@ -126,7 +127,8 @@ const alle = (await gh(`users/${owner}/repos?per_page=100&type=owner`)) || [];
 
 for (const r of alle) {
   if (bekannt.has(r.name) || r.fork || r.private) continue;
-  if ((config.ausblenden || []).includes(r.name)) continue;
+  const hash = "sha256:" + createHash("sha256").update(r.name).digest("hex");
+  if ((config.ausblenden || []).some((a) => a === r.name || a === hash)) continue;
   projekte.push(
     await anreichern({
       name: r.name,

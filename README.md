@@ -17,6 +17,8 @@ Eine Seite auf GitHub Pages, die alle meine Projekte mit ihrem aktuellen Stand z
   offene Issues, letzter Commit) und veröffentlicht die Seite.
 - Neue **öffentliche** Repos tauchen automatisch auf (Status „Neu“). Mit
   `"ausblenden": ["repo-name"]` auf oberster Ebene in `projects.json` lassen sie sich ausschließen.
+  Soll der Repo-Name nirgends stehen, geht statt des Namens auch sein Hash:
+  `"sha256:<hash>"` (erzeugen mit `printf repo-name | sha256sum`).
 
 ## Stand direkt aus den Repos
 
