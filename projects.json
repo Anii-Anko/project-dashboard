@@ -124,14 +124,15 @@
       "geheim": true
     },
     {
-      "name": "Event-Management",
+      "name": "Hochzeitsplaner für Moderatoren",
       "status": "auftrag",
-      "beschreibung": "App zur Verwaltung von Events und Moderation, als Auftrag für einen Kunden.",
+      "beschreibung": "Planungs- und Kontaktwerkzeug für Hochzeitsmoderatoren: Daten zum Brautpaar, Adressen und Telefonnummern, offene Rückfragen, wer bis wann angerufen werden muss, dazu Infos zu DJs und anderen Dienstleistern.",
       "stand": "In Planung.",
       "naechsteSchritte": [],
       "tags": [
         "Auftrag",
-        "App"
+        "App",
+        "Hochzeit"
       ],
       "links": []
     },
