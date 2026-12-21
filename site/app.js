@@ -7,7 +7,62 @@ const STATUS = {
   archiviert: { text: "Archiviert", farbe: "var(--archiviert)", rang: 5 },
 };
 
-const zustand = { daten: null, filter: "alle", suche: "", sortierung: "aenderung" };
+const zustand = { daten: null, filter: "alle", suche: "", sortierung: "aenderung", pushes: {} };
+
+// Pushes: Besucher zeigen, welches Projekt sie sich eher fertig wünschen.
+// Gespeichert in Supabase, ein Push pro Browser. Der Schlüssel ist öffentlich.
+const SUPABASE_URL = "https://fshmxedxfzbtusfyvbze.supabase.co";
+const SUPABASE_KEY = "sb_publishable_a0akNBy-Feu_Y3Xa_vWwlg_Fo5mDntg";
+
+function browserId() {
+  let id = localStorage.getItem("projekt-browser");
+  if (!id) {
+    id = crypto.randomUUID();
+    localStorage.setItem("projekt-browser", id);
+  }
+  return id;
+}
+
+async function rpc(name, body) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
+    method: "POST",
+    headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) throw new Error(`Supabase ${res.status}`);
+  return res.json();
+}
+
+async function ladePushes() {
+  const zeilen = await rpc("projekt_pushes_liste", { p_browser: browserId() });
+  zustand.pushes = Object.fromEntries(zeilen.map((z) => [z.projekt, { anzahl: Number(z.anzahl), gepusht: z.gepusht }]));
+}
+
+const pushSchluessel = (p) => p.id || p.repo || p.name;
+
+function pushKnopf(p) {
+  const st = statusVon(p);
+  if (st === "fertig" || st === "archiviert") return null;
+  const key = pushSchluessel(p);
+  const info = zustand.pushes[key] || { anzahl: 0, gepusht: false };
+  const b = el("button", {
+    type: "button", class: "push", "aria-pressed": String(info.gepusht),
+    title: info.gepusht ? "Push zurücknehmen" : "Pushen: Ich hätte das gern eher fertig",
+  }, el("span", { "aria-hidden": "true" }, "🔥"), info.gepusht ? " Gepusht" : " Pushen",
+    el("span", { class: "push-zahl" }, String(info.anzahl)));
+  b.addEventListener("click", async () => {
+    b.disabled = true;
+    try {
+      const [neu] = await rpc("projekt_push_umschalten", { p_projekt: key, p_browser: browserId() });
+      zustand.pushes[key] = { anzahl: Number(neu.anzahl), gepusht: neu.gepusht };
+      zeichneListe();
+    } catch {
+      b.disabled = false;
+      b.title = "Hat gerade nicht geklappt, bitte später nochmal";
+    }
+  });
+  return b;
+}
 
 function el(tag, attrs = {}, ...kinder) {
   const e = document.createElement(tag);
@@ -103,7 +158,8 @@ function karte(p) {
       gh.offeneIssues > 0 && el("span", {}, `${gh.offeneIssues} offen`),
       gh.privat && el("span", {}, "Privates Repo")
     ),
-    links.length > 0 && el("div", { class: "links" }, links)
+    (links.length > 0 || pushKnopf(p)) && el("div", { class: "fuss-zeile" },
+      el("div", { class: "links" }, links), pushKnopf(p))
   );
 }
 
@@ -147,6 +203,8 @@ function zeichneListe() {
   const sort = {
     aenderung: (a, b) => String(letzteAenderung(b) || "").localeCompare(String(letzteAenderung(a) || "")),
     name: (a, b) => a.name.localeCompare(b.name, "de"),
+    pushes: (a, b) => (zustand.pushes[pushSchluessel(b)]?.anzahl || 0) - (zustand.pushes[pushSchluessel(a)]?.anzahl || 0)
+      || a.name.localeCompare(b.name, "de"),
     status: (a, b) => STATUS[statusVon(a)].rang - STATUS[statusVon(b)].rang || a.name.localeCompare(b.name, "de"),
   }[zustand.sortierung];
   liste = [...liste].sort(sort);
@@ -170,6 +228,7 @@ async function start() {
   zeichneZahlen(d.projekte);
   zeichneFilter(d.projekte);
   zeichneListe();
+  ladePushes().then(zeichneListe).catch(() => {});
 
   document.getElementById("suche").addEventListener("input", (e) => {
     zustand.suche = e.target.value;
