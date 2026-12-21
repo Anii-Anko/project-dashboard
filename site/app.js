@@ -199,7 +199,7 @@ function zeichneZahlen(projekte) {
     zaehle("fertig") > 0 && kaestchen("fertig", zaehle("fertig"), "erledigt"),
     zaehle("archiviert") > 0 && kaestchen("archiviert", zaehle("archiviert"), "archiviert"),
   ].filter(Boolean));
-  document.getElementById("zuletzt").textContent = letzte ? `zuletzt gearbeitet: ${relativ(letzte)}` : "";
+  document.getElementById("zuletzt").textContent = letzte ? `Zuletzt gearbeitet: ${relativ(letzte)} ·` : "";
 }
 
 function zeichneListe() {
@@ -242,7 +242,6 @@ async function start() {
     document.getElementById("titel").textContent = d.titel;
     document.title = d.titel;
   }
-  document.getElementById("untertitel").textContent = d.untertitel || "";
   if (d.aktualisiert) {
     document.getElementById("aktualisiert").textContent =
       `Stand der Daten: ${datumFormat.format(new Date(d.aktualisiert))}`;
