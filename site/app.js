@@ -3,6 +3,7 @@ const STATUS = {
   aktiv: { text: "Aktiv", farbe: "var(--aktiv)", rang: 0.5 },
   neu: { text: "Neu", farbe: "var(--neu)", rang: 1 },
   idee: { text: "Idee", farbe: "var(--idee)", rang: 2 },
+  auftrag: { text: "Auftrag", farbe: "var(--auftrag)", rang: 2.5 },
   pausiert: { text: "Pausiert", farbe: "var(--pausiert)", rang: 3 },
   fertig: { text: "✓ Erledigt", farbe: "var(--fertig)", rang: 4 },
   archiviert: { text: "Archiviert", farbe: "var(--archiviert)", rang: 5 },

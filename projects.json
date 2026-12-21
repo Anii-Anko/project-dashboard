@@ -124,6 +124,18 @@
       "geheim": true
     },
     {
+      "name": "Event-Management",
+      "status": "auftrag",
+      "beschreibung": "App zur Verwaltung von Events und Moderation, als Auftrag für einen Kunden.",
+      "stand": "In Planung.",
+      "naechsteSchritte": [],
+      "tags": [
+        "Auftrag",
+        "App"
+      ],
+      "links": []
+    },
+    {
       "name": "Idle Game",
       "repo": "idle-game",
       "status": "idee",
