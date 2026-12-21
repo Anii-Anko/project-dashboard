@@ -144,7 +144,7 @@ function karte(p) {
     if (url) links.push(el("a", { href: url, target: "_blank", rel: "noopener" }, l.titel || url));
   }
   const homepage = sichereUrl(gh.homepage);
-  if (homepage && !(p.links || []).some((l) => l.url === gh.homepage)) {
+  if (homepage && p.websiteZeigen !== false && !(p.links || []).some((l) => l.url === gh.homepage)) {
     links.push(el("a", { href: homepage, target: "_blank", rel: "noopener" }, "Website"));
   }
 
