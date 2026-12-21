@@ -13,6 +13,7 @@ Eine Seite auf GitHub Pages, die alle meine Projekte mit ihrem aktuellen Stand z
   - `tags`, `links` (`{ "titel": "...", "url": "https://..." }`)
   - Bei `aktiv` und `pausiert` entscheidet automatisch der letzte Commit: länger als 30 Tage
     nichts passiert heißt „pausiert“, sonst „aktiv“. Mit `statusFest: true` gilt immer der eingetragene Status.
+  - `symbol` (optional): das Bild im roten Stempel, `feder`, `schwerter`, `buch`, `wuerfel`, `tabelle`, `tor`, `roboter`, `kristall`, `ringe`, `sanduhr` oder `blatt` (Standard)
   - `art` (optional): `idee` oder `auftrag` (Kundenprojekt), erscheint als zusätzliches Abzeichen
   - `websiteZeigen: false` blendet den automatischen Website-Link aus GitHub aus
   - `verstecken: true` blendet ein Projekt aus

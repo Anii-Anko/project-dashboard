@@ -14,6 +14,32 @@ const ART = {
   auftrag: { text: "Auftrag" },
 };
 
+// Symbole für den Stempel auf der Karte, gezeichnet auf 100 x 100. Welches ein Projekt bekommt,
+// steht als "symbol" in projects.json. Ohne Angabe gibt es das Blatt.
+const SYMBOLE = {
+  feder: "M80 16C52 18 30 38 28 70C58 68 78 48 80 16ZM66 32L20 84M44 57L46 44M54 46L68 44M40 86H82",
+  schwerter: "M20 16L28 16L70 60L64 66L20 24ZM80 16L72 16L30 60L36 66L80 24ZM56 74L78 52M44 74L22 52M68 64L82 78M32 64L18 78",
+  buch: "M50 30C40 22 26 22 16 26V74C26 70 40 70 50 78C60 70 74 70 84 74V26C74 22 60 22 50 30V78M25 38C32 36 38 37 43 40M25 50C32 48 38 49 43 52M75 38C68 36 62 37 57 40M75 50C68 48 62 49 57 52",
+  wuerfel: "M50 12L84 31V69L50 88L16 69V31ZM50 28L72 64H28ZM50 12V28M84 31L50 28L16 31M84 69L72 64L84 31M16 69L28 64L16 31M28 64L50 88L72 64",
+  tabelle: "M22 18H70L82 30V82H22ZM70 18V30H82M32 42H72M32 54H72M32 66H72M45 42V74M59 42V74M32 42V74H72V42",
+  tor: "M24 84V44C24 14 76 14 76 44V84ZM50 46A8 8 0 1 0 50.1 46M46 61L42 76H58L54 61M34 84V46C34 28 66 28 66 46V84",
+  roboter: "M26 36H74V74H26ZM50 36V24M50 14A5 5 0 1 0 50.1 14M38 46A5 5 0 1 0 38.1 46M62 46A5 5 0 1 0 62.1 46M40 65H60M26 48H16V62H26M74 48H84V62H74M36 74V84H64V74",
+  kristall: "M50 14L86 50L50 86L14 50ZM50 32L68 50L50 68L32 50ZM50 14V32M86 50H68M50 86V68M14 50H32",
+  ringe: "M18 60A20 20 0 1 0 58 60A20 20 0 1 0 18 60M42 60A20 20 0 1 0 82 60A20 20 0 1 0 42 60M50 14L59 23L50 34L41 23ZM41 23H59",
+  sanduhr: "M28 16H72M28 84H72M34 16C34 40 66 56 66 84M66 16C66 40 34 56 34 84M42 77L50 64L58 77ZM41 31H59",
+  blatt: "M26 16H62L76 30V84H26ZM62 16V30H76M37 44H65M37 57H65M37 70H54",
+};
+
+function stempel(p) {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 100 100");
+  const pfad = document.createElementNS(NS, "path");
+  pfad.setAttribute("d", Object.hasOwn(SYMBOLE, p.symbol || "") ? SYMBOLE[p.symbol] : SYMBOLE.blatt);
+  svg.append(pfad);
+  return el("span", { class: "stempel", "aria-hidden": "true" }, svg);
+}
+
 const istPrivat = (p) => (p.tags || []).some((t) => t.toLowerCase() === "privat");
 
 function artVon(p) {
@@ -163,6 +189,7 @@ function karte(p) {
   return el(
     "article",
     { class: breit ? "karte breit" : "karte", style: `--farbe: ${s.farbe}` },
+    stempel(p),
     el("p", { class: "status" }, el("span", { class: "status-text" }, s.text),
       art && el("span", { class: "art" }, ART[art].text),
       istPrivat(p) && el("span", { class: "privat" }, "Privat")),

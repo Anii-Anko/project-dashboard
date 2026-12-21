@@ -1,48 +1,42 @@
-/* Blaue Stunde: Abendrot mit Pagode, bei Tag in hellen Pastelltönen. */
+/* Tusche: graue Tuscheberge im Nebel, rote Sonne und rote Stempel. Bei Nacht fast schwarz. */
 :root {
   color-scheme: light;
   --ecken: 3px;
   /* Himmel und Landschaft */
-  --h1: #b7c6e6; --h2: #ecd3dc; --h3: #ffd9b0; --glut: #fff0c4;
-  --b1: #c6a9bd; --b2: #9c83a6; --b3: #6d6190; --nebel: #f3cdbb;
-  --wald: #38376a; --mond: #fffaf0; --laterne: #ffd27a; --vogel: #5a4f82;
+  --h1: #e6e9e8; --h2: #e6e9e8; --h3: #d8dedd; --t: #2a3336; --vogel: #2a3336;
+  --siegel: #b3341f; --siegelstrich: #fff;
   /* Karten und Schrift */
-  --karte: #fff; --k1: #fbeeea; --k2: #f5e0e0; --rand: #fff;
-  --text: #2a2850; --leise: #5d587c; --titel: #3a3372; --knopf: #5a3f86; --auf-knopf: #fff;
-  --auf-wald: #e6e1f5;
+  --karte: #fafbfa; --rand: #9aa5a6;
+  --text: #1c2224; --leise: #50595b; --titel: #14191b; --knopf: #a32d19; --auf-knopf: #fff;
   /* Status */
   --live: #1d7350; --aktiv: #a24d0c; --idee: #2b5aa5; --pausiert: #66606e;
   --neu: #a8324f; --fertig: #6b46a3; --archiviert: #66606e;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --h1: #0d1638; --h2: #2f2f66; --h3: #b0647a; --glut: #ffb27a;
-  --b1: #6a4a7c; --b2: #46396f; --b3: #2a2a5a; --nebel: #a8607c;
-  --wald: #0e1230; --mond: #fff0cf; --laterne: #ffcf7a; --vogel: #f0c9c4;
-  --karte: #171d47; --k1: #252556; --k2: #352d64; --rand: #4a4584;
-  --text: #f6f0fa; --leise: #c8c1e2; --titel: #ffd3a8; --knopf: #ffc493; --auf-knopf: #231f50;
-  --auf-wald: #c8c1e2;
+  --h1: #0f1314; --h2: #12181a; --h3: #1d2628; --t: #7e9194; --vogel: #c9d2d2;
+  --siegel: #c4432b;
+  --karte: #181e20; --rand: #445154;
+  --text: #f0f3f2; --leise: #b3bdbd; --titel: #fff; --knopf: #ff9d85; --auf-knopf: #2a0f08;
   --live: #7fdcae; --aktiv: #ffc272; --idee: #9cc3ff; --pausiert: #c4bccd;
   --neu: #ff9db9; --fertig: #cdb0ff; --archiviert: #c4bccd;
 }
 
 * { box-sizing: border-box; min-width: 0; }
-html { background: var(--wald); }
+html { background: var(--h3); }
 body {
   margin: 0; min-height: 100vh; display: flex; flex-direction: column;
   font: 400 16px/1.5 Mulish, system-ui, sans-serif; color: var(--text);
 }
 button, select { font: inherit; color: inherit; cursor: pointer; }
-:focus-visible { outline: 3px solid var(--titel); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--knopf); outline-offset: 2px; }
 .wrap { position: relative; width: 100%; max-width: 1220px; margin: 0 auto; padding-inline: 24px; }
 
 /* Himmel und Landschaft liegen hinter allem, die Landschaft steht unten auf dem Fußbereich. */
 .buehne {
   position: relative; flex: 1; overflow: hidden;
-  background: linear-gradient(var(--h1), var(--h2) 58%, var(--h3) 88%);
+  background: linear-gradient(var(--h1), var(--h2) 58%, var(--h3) 92%);
 }
-.sterne { display: none; position: absolute; inset: 0 0 auto; height: 1100px; background: url("sterne.svg") top / cover; }
-[data-theme="dark"] .sterne { display: block; }
 .landschaft { position: absolute; inset: auto 0 0; width: 100%; height: max(800px, 50vw); }
 
 /* Kopf: klein halten, die Karten sind die Hauptsache */
@@ -50,7 +44,7 @@ button, select { font: inherit; color: inherit; cursor: pointer; }
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 22px;
   padding-block: 22px 14px;
 }
-.kopf h1 { margin: 0; font: 400 36px/1.1 Bellefair, Georgia, serif; color: var(--titel); }
+.kopf h1 { margin: 0; font: 700 30px/1.15 "Shippori Mincho", Georgia, serif; color: var(--titel); }
 .kopf h1 a { color: inherit; text-decoration: none; }
 .zahlen { display: flex; flex-wrap: wrap; gap: 4px; }
 .werkzeuge { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -78,24 +72,22 @@ main.wrap { padding-block: 10px max(430px, 31vw); }
   display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); grid-auto-flow: dense; gap: 20px;
 }
 .karte {
-  position: relative; display: flex; flex-direction: column; gap: 9px; overflow: hidden; padding: 22px 24px 20px;
+  position: relative; display: flex; flex-direction: column; gap: 9px; overflow: hidden; padding: 20px 22px;
   background: var(--karte); border: 1px solid var(--rand); border-radius: var(--ecken);
-  box-shadow: 0 14px 30px -14px rgba(8, 6, 35, .6); transition: translate .25s;
+  transition: translate .25s;
 }
 .karte:hover { translate: 0 -4px; }
-/* Zwei Hügelzüge am unteren Kartenrand */
-.karte::before, .karte::after {
-  content: ""; position: absolute; inset: auto 0 0; height: 120px; pointer-events: none;
-  background: var(--k1); mask: var(--huegel) bottom / 100% 100% no-repeat;
-  --huegel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 120' preserveAspectRatio='xMidYMax slice'%3E%3Cpath d='M0 120V76C130 50 250 90 400 76S660 50 800 83V120Z'/%3E%3C/svg%3E");
+.karte > * { margin: 0; }
+/* Roter Stempel mit dem Symbol des Projekts */
+.stempel {
+  position: absolute; top: 18px; right: 18px; width: 46px; height: 46px; display: grid; place-items: center;
+  background: var(--siegel); border-radius: var(--ecken);
 }
-.karte::after {
-  background: var(--k2);
-  --huegel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 120' preserveAspectRatio='xMidYMax slice'%3E%3Cpath d='M0 120V98C130 112 250 80 400 98S660 112 800 89V120Z'/%3E%3C/svg%3E");
-}
-.karte > * { position: relative; z-index: 1; margin: 0; }
+.stempel svg { width: 36px; height: 36px; }
+.stempel path { fill: none; stroke: var(--siegelstrich); stroke-width: 5.5; stroke-linejoin: round; stroke-linecap: round; }
+.karte .status, .karte h2 { padding-right: 54px; }
 .karte h2 {
-  font: 400 29px/1.1 Bellefair, Georgia, serif; color: var(--titel); text-wrap: balance; hyphens: auto; overflow-wrap: break-word;
+  font: 700 23px/1.25 "Shippori Mincho", Georgia, serif; color: var(--titel); text-wrap: balance; hyphens: auto; overflow-wrap: break-word;
 }
 .status { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 9px; font-size: 15px; font-weight: 600; color: var(--leise); }
 .status-text { color: var(--farbe); }
@@ -103,7 +95,6 @@ main.wrap { padding-block: 10px max(430px, 31vw); }
   content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--farbe);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--farbe) 22%, transparent);
 }
-.privat { margin-left: auto; }
 .beschreibung { color: var(--leise); }
 .schritte { margin: 0; padding-left: 1.2em; }
 .karte .fuss-zeile {
@@ -129,14 +120,13 @@ main.wrap { padding-block: 10px max(430px, 31vw); }
   background: var(--karte); border: 1px solid var(--rand); border-radius: var(--ecken);
 }
 
-/* Fuß: der dunkle Boden der Landschaft läuft hier weiter */
+/* Fuß: der Nebel der Landschaft läuft hier aus */
 /* 1px Überlappung, sonst blitzt bei gebrochener Höhe eine Linie durch. */
-.fuss { position: relative; margin-top: -1px; padding: 6px 24px 20px; text-align: center; font-size: 15px; color: var(--auf-wald); background: var(--wald); }
+.fuss { position: relative; margin-top: -1px; padding: 6px 24px 20px; text-align: center; font-size: 15px; color: var(--leise); background: var(--h3); }
 .anmelden {
   min-height: 38px; padding: 4px 8px; background: none; border: 0; text-decoration: underline; text-underline-offset: 3px;
 }
-.anmelden:hover { color: #fff; }
-.fuss :focus-visible { outline-color: #ffd3a8; }
+.anmelden:hover { color: var(--titel); }
 
 /* Erst ab hier passen zwei Karten nebeneinander. */
 @media (min-width: 730px) {
@@ -144,7 +134,7 @@ main.wrap { padding-block: 10px max(430px, 31vw); }
   .karte.breit { grid-column: span 2; }
 }
 @media (max-width: 729px) {
-  /* Kleiner gezeichnet, damit Pagode und Mond beide ins Bild passen */
+  /* Kleiner gezeichnet, damit Vögel und Sonne beide ins Bild passen */
   .landschaft { height: 420px; }
   main.wrap { padding-bottom: 240px; }
 }
