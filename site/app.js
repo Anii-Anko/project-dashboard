@@ -21,7 +21,7 @@ function artVon(p) {
   return ART[art] ? art : null;
 }
 
-const zustand = { daten: null, filter: "alle", suche: "", sortierung: "aenderung", pushes: {} };
+const zustand = { daten: null, filter: "alle", sortierung: "aenderung", pushes: {} };
 
 // Pushes: Besucher zeigen, welches Projekt sie sich eher fertig wünschen.
 // Gespeichert in Supabase, ein Push pro Browser. Der Schlüssel ist öffentlich.
@@ -201,12 +201,7 @@ function zeichneZahlen(projekte) {
 }
 
 function zeichneListe() {
-  const q = zustand.suche.trim().toLowerCase();
-  let liste = zustand.daten.projekte.filter((p) => {
-    if (zustand.filter !== "alle" && statusVon(p) !== zustand.filter) return false;
-    if (!q) return true;
-    return [p.name, p.beschreibung, p.stand, p.repo, ...(p.tags || [])].join(" ").toLowerCase().includes(q);
-  });
+  let liste = zustand.daten.projekte.filter((p) => zustand.filter === "alle" || statusVon(p) === zustand.filter);
   const sort = {
     aenderung: (a, b) => String(letzteAenderung(b) || "").localeCompare(String(letzteAenderung(a) || "")),
     name: (a, b) => a.name.localeCompare(b.name, "de"),
@@ -254,14 +249,14 @@ async function start() {
   zeichneListe();
   ladePushes().then(zeichneListe).catch(() => {});
 
-  document.getElementById("suche").addEventListener("input", (e) => {
-    zustand.suche = e.target.value;
-    zeichneListe();
-  });
-  document.getElementById("sortierung").addEventListener("change", (e) => {
-    zustand.sortierung = e.target.value;
-    zeichneListe();
-  });
+  const knoepfe = document.querySelectorAll("#sortierung button");
+  for (const k of knoepfe) {
+    k.addEventListener("click", () => {
+      zustand.sortierung = k.dataset.wert;
+      for (const x of knoepfe) x.setAttribute("aria-pressed", String(x === k));
+      zeichneListe();
+    });
+  }
 }
 
 start().catch(() => {

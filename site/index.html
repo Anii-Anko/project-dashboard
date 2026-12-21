@@ -28,15 +28,13 @@
 
   <main class="wrap">
     <div class="werkzeuge">
-      <input type="search" id="suche" placeholder="Im Archiv suchen …" aria-label="Projekt suchen">
-      <label class="sortierung">Sortieren:
-        <select id="sortierung">
-          <option value="aenderung">Zuletzt bearbeitet</option>
-          <option value="name">Name</option>
-          <option value="status">Status</option>
-          <option value="pushes">Meiste Pushes</option>
-        </select>
-      </label>
+      <span class="sortierung-titel">Sortieren nach</span>
+      <div class="sortierung" id="sortierung" role="group" aria-label="Sortieren nach">
+        <button type="button" data-wert="aenderung" aria-pressed="true">Zuletzt bearbeitet</button>
+        <button type="button" data-wert="name" aria-pressed="false">Name</button>
+        <button type="button" data-wert="status" aria-pressed="false">Status</button>
+        <button type="button" data-wert="pushes" aria-pressed="false">Meiste Pushes</button>
+      </div>
     </div>
 
     <div id="liste" class="liste" aria-live="polite"></div>
