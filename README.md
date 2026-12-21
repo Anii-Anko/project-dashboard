@@ -1,6 +1,6 @@
 # Projektübersicht
 
-Eine Seite auf GitHub Pages, die alle meine Projekte mit ihrem aktuellen Stand zeigt.
+Eine Seite (GitHub Pages oder eigener Webspace bei netcup), die alle meine Projekte mit ihrem aktuellen Stand zeigt.
 
 ## So funktioniert es
 
@@ -67,6 +67,27 @@ Ohne Token funktioniert alles, nur bei privaten Projekten fehlen dann die GitHub
 ## Einmalig einrichten
 
 Im Repo unter *Settings → Pages* bei *Source* „**GitHub Actions**“ auswählen.
+
+## Eigener Webspace (netcup)
+
+Die Action lädt die fertige Seite zusätzlich per FTPES (verschlüsselt) auf den
+Webspace hoch, sobald diese Secrets unter *Settings → Secrets and variables → Actions*
+angelegt sind:
+
+| Secret | Inhalt |
+| --- | --- |
+| `FTP_SERVER` | FTP-Server aus dem netcup-Kundenbereich, etwa `hosting….netcup.net` |
+| `FTP_USERNAME` | FTP-Benutzer |
+| `FTP_PASSWORD` | FTP-Passwort |
+| `FTP_DIR` | optional, Zielordner auf dem Webspace, Standard `/httpdocs/` |
+
+Ohne diese Secrets wird der Schritt übersprungen. Es werden nur Dateien hochgeladen
+oder ersetzt, nichts auf dem Webspace gelöscht.
+
+GitHub Pages läuft parallel weiter, bis unter *Settings → Secrets and variables →
+Actions → Variables* eine Variable `PAGES_ABSCHALTEN` mit dem Wert `ja` angelegt ist.
+Das ist nötig, bevor das Repo privat wird, denn Pages für private Repos gibt es
+nur im bezahlten GitHub-Plan.
 
 ## Lokal ansehen
 
