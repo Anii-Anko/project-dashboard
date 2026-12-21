@@ -16,6 +16,11 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+# Ziele:
+# - netcup (FTP): wird hochgeladen, sobald die Secrets FTP_SERVER, FTP_USERNAME
+#   und FTP_PASSWORD gesetzt sind. FTP_DIR ist optional (Standard: /httpdocs/).
+# - GitHub Pages: läuft, bis die Repo-Variable PAGES_ABSCHALTEN auf "ja" steht.
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -28,12 +33,44 @@ jobs:
         run: node scripts/build-data.mjs
         env:
           GH_TOKEN: ${{ secrets.PROJECTS_TOKEN || secrets.GITHUB_TOKEN }}
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
+
+      - name: Auf netcup hochladen
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ secrets.FTP_DIR || '/httpdocs/' }}
+        run: |
+          if [ -z "$FTP_SERVER" ] || [ -z "$FTP_USERNAME" ] || [ -z "$LFTP_PASSWORD" ]; then
+            echo "Keine FTP-Zugangsdaten hinterlegt, netcup wird übersprungen."
+            exit 0
+          fi
+          # Nur den Rechnernamen behalten, falls mit ftp:// oder ftpes:// eingetragen.
+          host="${FTP_SERVER#*://}"
+          host="${host%%/*}"
+          sudo apt-get install -y -qq lftp > /dev/null
+          # FTPES: verschlüsselte Anmeldung und Übertragung.
+          # Ohne --delete: andere Dateien auf dem Webspace bleiben unangetastet.
+          lftp --env-password -u "$FTP_USERNAME" "ftp://$host" -e "
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set ssl:verify-certificate yes;
+            set net:max-retries 2;
+            set net:timeout 30;
+            mkdir -p -f '$FTP_DIR';
+            mirror --reverse --verbose --parallel=3 site/ '$FTP_DIR';
+            bye
+          "
+
+      - if: vars.PAGES_ABSCHALTEN != 'ja'
+        uses: actions/configure-pages@v6
+      - if: vars.PAGES_ABSCHALTEN != 'ja'
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site
   deploy:
     needs: build
+    if: vars.PAGES_ABSCHALTEN != 'ja'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
