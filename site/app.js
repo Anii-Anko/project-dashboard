@@ -212,7 +212,25 @@ function zeichneListe() {
   document.getElementById("leer").hidden = liste.length > 0;
 }
 
+function modusKnopf() {
+  const knopf = document.getElementById("modus");
+  const zeige = () => {
+    const dunkel = document.documentElement.dataset.theme === "dark";
+    knopf.textContent = dunkel ? "☀" : "🌙";
+    knopf.title = dunkel ? "Hellen Modus einschalten" : "Dunklen Modus einschalten";
+    knopf.setAttribute("aria-label", knopf.title);
+  };
+  knopf.addEventListener("click", () => {
+    const neu = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = neu;
+    localStorage.setItem("modus", neu);
+    zeige();
+  });
+  zeige();
+}
+
 async function start() {
+  modusKnopf();
   const res = await fetch("data.json", { cache: "no-store" });
   zustand.daten = await res.json();
   const d = zustand.daten;
