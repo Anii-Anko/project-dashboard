@@ -69,7 +69,6 @@ function karte(p) {
   if (homepage && !(p.links || []).some((l) => l.url === gh.homepage)) {
     links.push(el("a", { href: homepage, target: "_blank", rel: "noopener" }, "Website"));
   }
-  if (gh.url) links.push(el("a", { href: gh.url, target: "_blank", rel: "noopener" }, "Code auf GitHub"));
 
   return el(
     "article",
