@@ -103,27 +103,23 @@ a:hover { color: var(--gold); }
 }
 .zahl b { display: block; font-family: "Cinzel", serif; font-size: 1.6rem; line-height: 1.2; color: var(--gold); }
 .zahl span { color: var(--leise); font-size: 1rem; }
+button.zahl { font: inherit; color: inherit; cursor: pointer; transition: transform .12s, border-color .12s; }
+button.zahl:hover { border-color: var(--gold); transform: translateY(-1px); }
+button.zahl:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+button.zahl[aria-pressed="true"] { background: linear-gradient(180deg, var(--gold-hell), var(--gold)); border-color: var(--gold); }
+button.zahl[aria-pressed="true"] b, button.zahl[aria-pressed="true"] span { color: #2a1c08; }
+button.zahl[aria-pressed="true"]::before { border-color: color-mix(in srgb, #2a1c08 30%, transparent); }
 
 /* Werkzeuge */
 .werkzeuge { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 8px 0 24px; }
-#suche, .sortierung select, .filter button {
+#suche, .sortierung select {
   font: inherit; color: var(--text); background: var(--karte);
   border: 1px solid var(--rand); box-shadow: var(--schatten);
 }
 #suche { flex: 1 1 220px; padding: 8px 14px; border-radius: 6px; }
 #suche::placeholder { color: var(--leise); font-style: italic; }
-#suche:focus, .sortierung select:focus, .filter button:focus-visible {
+#suche:focus, .sortierung select:focus {
   outline: 2px solid var(--gold); outline-offset: 1px;
-}
-.filter { display: flex; flex-wrap: wrap; gap: 6px; }
-.filter button {
-  font-family: "Cinzel", serif; font-size: .88rem; font-weight: 700; letter-spacing: .03em;
-  padding: 6px 14px; border-radius: 4px; cursor: pointer;
-}
-.filter button:hover { border-color: var(--gold); }
-.filter button[aria-pressed="true"] {
-  background: linear-gradient(180deg, var(--gold-hell), var(--gold)); border-color: var(--gold);
-  color: #2a1c08;
 }
 .sortierung { color: var(--leise); font-size: 1rem; font-style: italic; }
 .sortierung select { padding: 6px 8px; border-radius: 4px; font-style: normal; }

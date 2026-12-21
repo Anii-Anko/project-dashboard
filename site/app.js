@@ -174,32 +174,30 @@ function zeichneZahlen(projekte) {
   const zaehle = (st) => projekte.filter((p) => statusVon(p) === st).length;
   const letzte = projekte.map(letzteAenderung).filter(Boolean).sort().pop();
   const box = document.getElementById("zahlen");
+  // Die Kästchen sind gleichzeitig der Filter. Nochmal klicken zeigt wieder alle.
+  const kaestchen = (st, zahl, text) => {
+    const aktiv = zustand.filter === st;
+    const b = el("button", {
+      type: "button", class: "zahl", "aria-pressed": String(aktiv),
+      title: st === "alle" ? "Alle Projekte zeigen" : aktiv ? "Filter aufheben" : `Nur „${text}“ zeigen`,
+    }, el("b", {}, String(zahl)), el("span", {}, text));
+    b.addEventListener("click", () => {
+      zustand.filter = aktiv && st !== "alle" ? "alle" : st;
+      zeichneZahlen(projekte);
+      zeichneListe();
+    });
+    return b;
+  };
   box.replaceChildren(...[
-    el("div", { class: "zahl" }, el("b", {}, String(projekte.length)), el("span", {}, "Projekte")),
-    el("div", { class: "zahl" }, el("b", {}, String(zaehle("aktiv"))), el("span", {}, "in Arbeit")),
-    el("div", { class: "zahl" }, el("b", {}, String(zaehle("pausiert"))), el("span", {}, "pausiert")),
-    zaehle("planung") > 0 && el("div", { class: "zahl" }, el("b", {}, String(zaehle("planung"))), el("span", {}, "in Planung")),
-    zaehle("live") > 0 && el("div", { class: "zahl" }, el("b", {}, String(zaehle("live"))), el("span", {}, "live")),
-    zaehle("fertig") > 0 && el("div", { class: "zahl" }, el("b", {}, String(zaehle("fertig"))), el("span", {}, "erledigt")),
+    kaestchen("alle", projekte.length, "Projekte"),
+    zaehle("live") > 0 && kaestchen("live", zaehle("live"), "live"),
+    kaestchen("aktiv", zaehle("aktiv"), "in Arbeit"),
+    zaehle("planung") > 0 && kaestchen("planung", zaehle("planung"), "in Planung"),
+    kaestchen("pausiert", zaehle("pausiert"), "pausiert"),
+    zaehle("fertig") > 0 && kaestchen("fertig", zaehle("fertig"), "erledigt"),
+    zaehle("archiviert") > 0 && kaestchen("archiviert", zaehle("archiviert"), "archiviert"),
     letzte && el("div", { class: "zahl" }, el("b", {}, relativ(letzte)), el("span", {}, "zuletzt gearbeitet")),
   ].filter(Boolean));
-}
-
-function zeichneFilter(projekte) {
-  const vorhanden = Object.keys(STATUS).filter((st) => projekte.some((p) => statusVon(p) === st));
-  const box = document.getElementById("filter");
-  box.replaceChildren(
-    ...["alle", ...vorhanden].map((st) => {
-      const b = el("button", { type: "button", "aria-pressed": String(zustand.filter === st) },
-        st === "alle" ? "Alle" : STATUS[st].text);
-      b.addEventListener("click", () => {
-        zustand.filter = st;
-        zeichneFilter(projekte);
-        zeichneListe();
-      });
-      return b;
-    })
-  );
 }
 
 function zeichneListe() {
@@ -253,7 +251,6 @@ async function start() {
       `Stand der Daten: ${datumFormat.format(new Date(d.aktualisiert))}`;
   }
   zeichneZahlen(d.projekte);
-  zeichneFilter(d.projekte);
   zeichneListe();
   ladePushes().then(zeichneListe).catch(() => {});
 
