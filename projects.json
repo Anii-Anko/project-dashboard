@@ -57,7 +57,7 @@
       "name": "RPG Tracker (Google Sheets)",
       "status": "fertig",
       "beschreibung": "Vorversion des RPG Trackers als Google-Tabelle: Foren-Rollenspiele, Charaktere, Szenen und Posts im Blick behalten.",
-      "stand": "Läuft als Tabelle in Google Sheets. Die App-Version ist ein eigenes Projekt.",
+      "stand": "Läuft als Tabelle in Google Sheets.",
       "naechsteSchritte": [],
       "tags": [
         "Google Sheets",
@@ -89,7 +89,7 @@
       "name": "Privates Forum",
       "status": "pausiert",
       "beschreibung": "Bearbeitung eines privaten Forums.",
-      "stand": "Design-Überarbeitung in Arbeit, Details bleiben vorerst privat.",
+      "stand": "Design-Überarbeitung in Arbeit.",
       "naechsteSchritte": [],
       "tags": [
         "Forum",
@@ -120,7 +120,8 @@
       "tags": [
         "GitHub Pages"
       ],
-      "links": []
+      "links": [],
+      "aenderungenZeigen": false
     }
   ]
 }

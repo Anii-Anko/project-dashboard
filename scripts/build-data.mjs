@@ -106,6 +106,8 @@ async function anreichern(p) {
     }
     return { ...p, repo: undefined, github: github && { ...github, url: null, homepage: null } };
   }
+  // "aenderungenZeigen": false blendet die Liste der letzten Commits aus.
+  if (github && p.aenderungenZeigen === false) github.aenderungen = [];
   const aus = github ? await projektDatei(p.repo) : {};
   return {
     ...p,
