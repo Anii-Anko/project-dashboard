@@ -46,10 +46,19 @@ function relativ(iso) {
   return jahre === 1 ? "vor einem Jahr" : `vor ${jahre} Jahren`;
 }
 
+const PAUSE_NACH_TAGEN = 30;
+
 function statusVon(p) {
   if (p.github?.archiviert) return "archiviert";
   if (p.status === "erledigt") return "fertig";
-  return STATUS[p.status] ? p.status : "aktiv";
+  const st = STATUS[p.status] ? p.status : "aktiv";
+  // Aktiv und pausiert richten sich nach dem letzten Commit, wenn GitHub ein Datum liefert.
+  const zuletzt = p.github?.letzteAenderung;
+  if ((st === "aktiv" || st === "pausiert") && zuletzt && !p.statusFest) {
+    const tage = (Date.now() - new Date(zuletzt)) / 86400000;
+    return tage > PAUSE_NACH_TAGEN ? "pausiert" : "aktiv";
+  }
+  return st;
 }
 
 function letzteAenderung(p) {
