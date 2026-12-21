@@ -25,7 +25,7 @@
     {
       "name": "Storybound",
       "repo": "storybound-forum",
-      "status": "aktiv",
+      "status": "pausiert",
       "beschreibung": "Forensoftware für Post-by-Post-Rollenspiel.",
       "stand": "Web-Installer für Shared Hosting, E-Mail-Einrichtung im Adminbereich, Charakterverzeichnis und Mitgliederliste, eigene CSS und austauschbare Templates. Lizenz: GPL-3.0.",
       "naechsteSchritte": [],
@@ -34,7 +34,8 @@
         "PHP",
         "Laravel"
       ],
-      "links": []
+      "links": [],
+      "statusFest": true
     },
     {
       "name": "Schreib-App",
