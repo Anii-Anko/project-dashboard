@@ -3,7 +3,7 @@ const STATUS = {
   neu: { text: "Neu", farbe: "var(--neu)", rang: 1 },
   idee: { text: "Idee", farbe: "var(--idee)", rang: 2 },
   pausiert: { text: "Pausiert", farbe: "var(--pausiert)", rang: 3 },
-  fertig: { text: "Fertig", farbe: "var(--fertig)", rang: 4 },
+  fertig: { text: "✓ Erledigt", farbe: "var(--fertig)", rang: 4 },
   archiviert: { text: "Archiviert", farbe: "var(--archiviert)", rang: 5 },
 };
 
@@ -48,6 +48,7 @@ function relativ(iso) {
 
 function statusVon(p) {
   if (p.github?.archiviert) return "archiviert";
+  if (p.status === "erledigt") return "fertig";
   return STATUS[p.status] ? p.status : "aktiv";
 }
 
@@ -69,7 +70,6 @@ function karte(p) {
   if (homepage && !(p.links || []).some((l) => l.url === gh.homepage)) {
     links.push(el("a", { href: homepage, target: "_blank", rel: "noopener" }, "Website"));
   }
-  if (gh.url) links.push(el("a", { href: gh.url, target: "_blank", rel: "noopener" }, "Code auf GitHub"));
 
   return el(
     "article",
@@ -106,6 +106,7 @@ function zeichneZahlen(projekte) {
     el("div", { class: "zahl" }, el("b", {}, String(projekte.length)), el("span", {}, "Projekte")),
     el("div", { class: "zahl" }, el("b", {}, String(zaehle("aktiv"))), el("span", {}, "aktiv")),
     el("div", { class: "zahl" }, el("b", {}, String(zaehle("pausiert"))), el("span", {}, "pausiert")),
+    zaehle("fertig") > 0 && el("div", { class: "zahl" }, el("b", {}, String(zaehle("fertig"))), el("span", {}, "erledigt")),
     letzte && el("div", { class: "zahl" }, el("b", {}, relativ(letzte)), el("span", {}, "zuletzt gearbeitet"))
   );
 }

@@ -6,7 +6,7 @@ Eine Seite auf GitHub Pages, die alle meine Projekte mit ihrem aktuellen Stand z
 
 - **`projects.json`** ist die einzige Datei, die du pflegen musst. Pro Projekt:
   - `name`, `repo` (Name des GitHub-Repos, optional)
-  - `status`: `aktiv`, `pausiert`, `idee`, `fertig` oder `archiviert`
+  - `status`: `aktiv`, `pausiert`, `idee`, `fertig` (oder `erledigt`, wird als „✓ Erledigt“ markiert) oder `archiviert`
   - `beschreibung`: worum es geht
   - `stand`: der aktuelle Stand in ein, zwei Sätzen
   - `naechsteSchritte`: Liste mit den nächsten Schritten (optional)

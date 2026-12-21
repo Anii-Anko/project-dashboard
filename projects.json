@@ -23,7 +23,7 @@
       ]
     },
     {
-      "name": "Storybound (Laravel)",
+      "name": "Storybound",
       "repo": "storybound-forum",
       "status": "aktiv",
       "beschreibung": "Forensoftware für Post-by-Post-Rollenspiel (Laravel, Livewire), läuft auf normalem Shared Hosting.",
@@ -37,7 +37,7 @@
       "links": []
     },
     {
-      "name": "RPG Tracker",
+      "name": "RPG Tracker (App)",
       "repo": "app-rpg-archive",
       "status": "pausiert",
       "beschreibung": "Tracker für Foren-Rollenspiele: Foren, Schreibpartner, Charaktere, Szenen, Posts, Wörter und Zeichen.",
@@ -51,6 +51,23 @@
       "links": []
     },
     {
+      "name": "RPG Tracker (Google Sheets)",
+      "status": "fertig",
+      "beschreibung": "Vorversion des RPG Trackers als Google-Tabelle: Foren-Rollenspiele, Charaktere, Szenen und Posts im Blick behalten.",
+      "stand": "Läuft als Tabelle in Google Sheets. Die App-Version ist ein eigenes Projekt.",
+      "naechsteSchritte": [],
+      "tags": [
+        "Google Sheets",
+        "Rollenspiel"
+      ],
+      "links": [
+        {
+          "titel": "Tabelle",
+          "url": "https://docs.google.com/spreadsheets/d/1hom1FufijMZEWSMI6vnp796Aw7Rc_oYdkDTdhW2kEeI/edit"
+        }
+      ]
+    },
+    {
       "name": "Storybound (SvelteKit)",
       "repo": "app-storybound",
       "status": "pausiert",
@@ -62,7 +79,8 @@
         "Supabase",
         "Forum"
       ],
-      "links": []
+      "links": [],
+      "verstecken": true
     },
     {
       "name": "Forum Remyth",

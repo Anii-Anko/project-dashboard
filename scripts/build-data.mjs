@@ -40,7 +40,7 @@ async function repoInfo(name) {
         .slice(0, 5);
   return {
     privat: repo.private,
-    url: repo.private ? null : repo.html_url,
+    url: null, // Keine Links zum Code auf der öffentlichen Seite.
     sprache: repo.language,
     sterne: repo.stargazers_count,
     offeneIssues: repo.open_issues_count,
