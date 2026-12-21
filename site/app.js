@@ -54,7 +54,7 @@ const pushSchluessel = (p) => p.id || p.repo || p.name;
 
 function pushKnopf(p) {
   const st = statusVon(p);
-  if (st === "fertig" || st === "archiviert") return null;
+  if (st === "fertig" || st === "archiviert" || st === "live") return null;
   const key = pushSchluessel(p);
   const info = zustand.pushes[key] || { anzahl: 0, gepusht: false };
   const b = el("button", {
