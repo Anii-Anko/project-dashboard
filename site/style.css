@@ -200,8 +200,15 @@ a:hover { color: var(--gold); }
   min-width: 1.6em; margin-left: 6px; padding: 0 6px; border-radius: 3px; text-align: center;
   background: color-mix(in srgb, var(--gold) 18%, transparent); font-family: "Alegreya", serif; font-size: .95rem;
 }
-.links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 1rem; }
-.links a::before { content: "➶ "; color: var(--gold); text-decoration: none; display: inline-block; margin-right: 2px; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.links a {
+  font-family: "Cinzel", serif; font-size: .88rem; font-weight: 700; letter-spacing: .03em; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 4px;
+  color: #2a1c08; background: linear-gradient(180deg, var(--gold-hell), var(--gold)); border: 1px solid var(--gold); box-shadow: var(--schatten);
+  transition: transform .12s, filter .12s;
+}
+.links a::after { content: "↗"; font-size: 1rem; }
+.links a:hover { color: #2a1c08; filter: brightness(1.08); transform: translateY(-1px); }
 .leer, .fuss { color: var(--leise); font-style: italic; }
 .leer { text-align: center; }
 .fuss { padding: 36px 20px 52px; font-size: .95rem; text-align: center; }
