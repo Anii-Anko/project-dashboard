@@ -3,7 +3,7 @@ const STATUS = {
   neu: { text: "Neu", farbe: "var(--neu)", rang: 1 },
   idee: { text: "Idee", farbe: "var(--idee)", rang: 2 },
   pausiert: { text: "Pausiert", farbe: "var(--pausiert)", rang: 3 },
-  fertig: { text: "Erledigt", farbe: "var(--fertig)", rang: 4 },
+  fertig: { text: "✓ Erledigt", farbe: "var(--fertig)", rang: 4 },
   archiviert: { text: "Archiviert", farbe: "var(--archiviert)", rang: 5 },
 };
 
@@ -48,7 +48,8 @@ function pushKnopf(p) {
   const b = el("button", {
     type: "button", class: "push", "aria-pressed": String(info.gepusht),
     title: info.gepusht ? "Push zurücknehmen" : "Pushen: Ich hätte das gern eher fertig",
-  }, info.gepusht ? "Gepusht" : "Pushen", el("span", { class: "push-zahl" }, String(info.anzahl)));
+  }, el("span", { "aria-hidden": "true" }, "🔥"), info.gepusht ? " Gepusht" : " Pushen",
+    el("span", { class: "push-zahl" }, String(info.anzahl)));
   b.addEventListener("click", async () => {
     b.disabled = true;
     try {
@@ -134,47 +135,45 @@ function karte(p) {
     links.push(el("a", { href: homepage, target: "_blank", rel: "noopener" }, "Website"));
   }
 
-  const meta = [
-    geaendert && el("span", { title: datumFormat.format(new Date(geaendert)) }, `bearbeitet ${relativ(geaendert)}`),
-    gh.sprache && el("span", {}, gh.sprache),
-    gh.offeneIssues > 0 && el("span", {}, `${gh.offeneIssues} offen`),
-    gh.privat && el("span", {}, "privates Repo"),
-  ].filter(Boolean);
-  const push = pushKnopf(p);
-
   return el(
     "article",
     { class: "karte", style: `--farbe: ${s.farbe}` },
-    el("header", {}, el("h2", {}, p.name), el("span", { class: "status" }, s.text)),
+    el("div", { class: "karte-kopf" }, el("h2", {}, p.name), el("span", { class: "status" }, s.text)),
     p.beschreibung && el("p", { class: "beschreibung" }, p.beschreibung),
-    p.stand && el("p", { class: "stand" }, el("b", {}, "Stand: "), p.stand),
+    p.stand && el("p", { class: "stand" }, el("strong", {}, "Aktueller Stand"), p.stand),
     p.naechsteSchritte?.length > 0 &&
-      el("div", { class: "stand" }, el("b", {}, "Als Nächstes:"),
+      el("div", { class: "stand" }, el("strong", {}, "Als Nächstes"),
         el("ul", { class: "schritte" }, p.naechsteSchritte.map((x) => el("li", {}, x)))),
     gh.aenderungen?.length > 0 &&
       el("details", { class: "aenderungen" },
-        el("summary", {}, `Zuletzt: ${gh.aenderungen[0].text}`),
+        el("summary", {}, `Letzte Änderung: ${gh.aenderungen[0].text}`),
         el("ul", {}, gh.aenderungen.map((a) =>
           el("li", {}, el("span", { class: "datum" }, datumKurz.format(new Date(a.datum))), " ", a.text)))),
-    (p.tags?.length > 0 || meta.length > 0) && el("p", { class: "meta" },
-      p.tags?.length > 0 && el("span", { class: "tags" }, p.tags.join(", ")),
-      ...meta),
-    (links.length > 0 || push) && el("footer", {}, el("span", { class: "links" }, links), push)
+    p.tags?.length > 0 && el("div", { class: "tags" }, p.tags.map((t) => el("span", { class: "tag" }, t))),
+    el(
+      "div",
+      { class: "meta" },
+      geaendert && el("span", { title: datumFormat.format(new Date(geaendert)) }, `Bearbeitet ${relativ(geaendert)}`),
+      gh.sprache && el("span", {}, gh.sprache),
+      gh.offeneIssues > 0 && el("span", {}, `${gh.offeneIssues} offen`),
+      gh.privat && el("span", {}, "Privates Repo")
+    ),
+    (links.length > 0 || pushKnopf(p)) && el("div", { class: "fuss-zeile" },
+      el("div", { class: "links" }, links), pushKnopf(p))
   );
 }
 
 function zeichneZahlen(projekte) {
   const zaehle = (st) => projekte.filter((p) => statusVon(p) === st).length;
   const letzte = projekte.map(letzteAenderung).filter(Boolean).sort().pop();
-  const teile = [
-    zaehle("aktiv") && `${zaehle("aktiv")} in Arbeit`,
-    zaehle("pausiert") && `${zaehle("pausiert")} pausiert`,
-    zaehle("idee") && `${zaehle("idee")} als Idee`,
-    zaehle("fertig") && `${zaehle("fertig")} erledigt`,
-  ].filter(Boolean);
-  let text = `${projekte.length} Projekte, davon ${teile.join(", ")}.`;
-  if (letzte) text += ` Zuletzt dran gearbeitet ${relativ(letzte)}.`;
-  document.getElementById("zahlen").textContent = text;
+  const box = document.getElementById("zahlen");
+  box.replaceChildren(...[
+    el("div", { class: "zahl" }, el("b", {}, String(projekte.length)), el("span", {}, "Projekte")),
+    el("div", { class: "zahl" }, el("b", {}, String(zaehle("aktiv"))), el("span", {}, "aktiv")),
+    el("div", { class: "zahl" }, el("b", {}, String(zaehle("pausiert"))), el("span", {}, "pausiert")),
+    zaehle("fertig") > 0 && el("div", { class: "zahl" }, el("b", {}, String(zaehle("fertig"))), el("span", {}, "erledigt")),
+    letzte && el("div", { class: "zahl" }, el("b", {}, relativ(letzte)), el("span", {}, "zuletzt gearbeitet")),
+  ].filter(Boolean));
 }
 
 function zeichneFilter(projekte) {
@@ -217,7 +216,7 @@ function modusKnopf() {
   const knopf = document.getElementById("modus");
   const zeige = () => {
     const dunkel = document.documentElement.dataset.theme === "dark";
-    knopf.textContent = dunkel ? "Hell" : "Dunkel";
+    knopf.textContent = dunkel ? "☀" : "🌙";
     knopf.title = dunkel ? "Hellen Modus einschalten" : "Dunklen Modus einschalten";
     knopf.setAttribute("aria-label", knopf.title);
   };
